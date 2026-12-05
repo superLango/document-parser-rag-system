@@ -167,6 +167,58 @@ def recall_document_common(chunks, standard_info=None):
 
 
 
+def _table_family(c):
+    title = str(c.get("title") or "")
+    section = str(c.get("section_path") or "")
+    rows = (c.get("table_ir") or {}).get("rows") or []
+    heads = []
+    for row in rows[:3]:
+        heads.extend(str((x or {}).get("text") if isinstance(x, dict) else x or "") for x in row)
+    header = " ".join(heads)
+    blob = title + " " + section + " " + header
+    fams = set()
+    element_heads = [x for x in heads if re.fullmatch(r"[A-Z][a-z]?", x.strip())]
+    # 化学表按“表头元素列/表头化学措辞”判断，不能因为附录描述里出现“化学成分”就把室温表当成分表
+    if (re.search(r"化学成分|质量分数|composition|constituent|element", title + " " + header, re.I)
+            or len(element_heads) >= 3):
+        fams.add("composition")
+    tensile = bool(re.search(r"抗拉强度|规定非比例延伸|规定比例延伸|断后伸长|断面收缩|tensile|elongation|reduction", blob, re.I))
+    has_temp = bool(re.search(r"试验温度|温度|temperature", header, re.I))
+    persistent = bool(re.search(r"持久|蠕变|RUPT|SR_LIFE|creep|stress rupture", blob, re.I))
+    if persistent:
+        fams.add("persistent")
+    if tensile and has_temp:
+        fams.add("high")
+    elif tensile:
+        fams.add("room")
+    if has_temp and persistent:
+        fams.add("high")
+    return fams
+
+
+def _category_family(cat):
+    cat = str(cat or "")
+    if "化学" in cat:
+        return "composition"
+    if "室温" in cat or ("拉伸" in cat and "高温" not in cat):
+        return "room"
+    if "高温" in cat:
+        return "high"
+    if "持久" in cat or "蠕变" in cat:
+        return "persistent"
+    return ""
+
+
+def _table_compatible(cat, c):
+    fam = _table_family(c)
+    if not fam:
+        return True
+    want = _category_family(cat)
+    if not want:
+        return True
+    return want in fam
+
+
 def _find_vocab_file(name):
     candidates = [
         pathlib.Path(__file__).parents[2] / "fanout" / name,
@@ -327,6 +379,10 @@ def main():
             if cid in byid and cid not in ids:
                 ids.append(cid)
         ids = ids[:a.max_items]
+        # 过滤模型选错类别的数据表（如把室温表选进化学成分/高温类别）
+        ids = [cid for cid in ids
+               if not (byid.get(cid, {}).get("chunk_type") == "table"
+                       and not _table_compatible(cat, byid[cid]))]
         # 表级确定性召回：模型漏选时，用类别词表/表头内容补召回数据表。
         vocab, fields = _load_paike_vocab()
         cat_terms = [cat] + _category_item_vocab(vocab, fields, cat)
@@ -334,6 +390,8 @@ def main():
         table_candidates = []
         for c in chunks:
             if c.get("chunk_type") != "table" or c.get("chunk_id") in ids:
+                continue
+            if not _table_compatible(cat, c):
                 continue
             ti = c.get("table_ir") or {}
             row_text = " ".join(
@@ -352,6 +410,8 @@ def main():
         # 附录/资料性附录中的同类数据表也要召回
         for c in chunks:
             if c.get("chunk_type") != "table" or c.get("chunk_id") in ids:
+                continue
+            if not _table_compatible(cat, c):
                 continue
             title = str(c.get("title") or "")
             section = str(c.get("section_path") or "")
