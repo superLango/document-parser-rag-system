@@ -119,3 +119,16 @@ Agent 实验
 旧 app_v3 / legacy
 旧 GLM-OCR 路线
 ```
+
+## WSL 拉取与运行
+
+```bash
+git clone --branch extract_doc_v20 --single-branch   git@github.com:superLango/document-parser-rag-system.git   ~/projects/extract_doc_v20
+cd ~/projects/extract_doc_v20
+docker compose up -d --build
+```
+
+验收记录：
+
+[docs/TEST_REPORT.md](docs/TEST_REPORT.md)
+
