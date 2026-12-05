@@ -1,0 +1,56 @@
+{
+ "室温拉伸": {
+  "row_temperature_mode": "room",
+  "strict_item_vocab": true,
+  "fixed_temperature": "室温"
+ },
+ "高温拉伸": {
+  "row_temperature_mode": "high",
+  "strict_item_vocab": true
+ },
+ "低温冲击": {
+  "strict_item_vocab": true,
+  "temperature_filter": "low"
+ },
+ "夏比冲击": {
+  "strict_item_vocab": true
+ },
+ "布氏硬度": {
+  "strict_item_vocab": true
+ },
+ "化学成分": {
+  "strict_item_vocab": true,
+  "bare_value_operator": "≤"
+ },
+ "洛氏硬度": {
+  "strict_item_vocab": true
+ },
+ "维氏硬度": {
+  "strict_item_vocab": true
+ },
+ "弯曲": {
+  "strict_item_vocab": true
+ },
+ "晶间腐蚀": {
+  "strict_item_vocab": true
+ },
+ "晶粒度": {
+  "strict_item_vocab": true
+ },
+ "铁素体": {
+  "strict_item_vocab": true
+ },
+ "蠕变": {
+  "strict_item_vocab": true,
+  "allow_item_keywords": [
+   "蠕变"
+  ],
+  "column_header_temperature": true
+ },
+ "点蚀当量": {
+  "strict_item_vocab": true
+ },
+ "塔形": {
+  "strict_item_vocab": true
+ }
+}

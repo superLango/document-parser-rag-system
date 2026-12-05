@@ -1,0 +1,112 @@
+{
+  "version": "1.0.1",
+  "updated_at": "2026-11-15",
+  "description": "用户说法 -> 业务概念 -> 文档证据 的版本化概念词典；新增说法只改这里，不改匹配算法。",
+  "concepts": [
+    {
+      "concept_id": "mechanical.room_tensile",
+      "name": "室温拉伸",
+      "aliases": [
+        "室温拉伸", "常温拉伸", "室温拉伸性能", "拉伸试验", "拉伸性能",
+        "拉伸", "抗拉强度", "屈服强度", "强度", "tensile", "tensile properties",
+        "room temperature tensile", "yield strength"
+      ],
+      "parents": ["力学性能", "机械性能", "力学试验", "mechanical properties"],
+      "measures": ["Rm", "Rp0.2", "ReH", "ReL", "A", "Z"],
+      "section_kind": "mechanical",
+      "conditions": ["室温", "常温", "20℃", "23℃", "20°c", "23°c", "room temperature"],
+      "anti_conditions": [
+        "高温", "低温", "elevated temperature", "-20", "-40", "-60",
+        "100℃", "200℃", "300℃", "400℃", "500℃", "600℃"
+      ],
+      "languages": ["zh", "en"]
+    },
+    {
+      "concept_id": "mechanical.impact",
+      "name": "冲击",
+      "aliases": [
+        "冲击吸收能量", "冲击功", "冲击试验", "冲击", "夏比",
+        "kv2", "ku2", "charpy", "impact", "impact energy"
+      ],
+      "parents": ["力学性能", "机械性能"],
+      "measures": ["KV2", "KU2", "KU5", "KV8"],
+      "section_kind": "mechanical",
+      "conditions": ["室温", "常温", "20℃", "23℃", "room temperature"],
+      "anti_conditions": ["高温", "低温", "-20", "-40", "-60", "100℃", "200℃"],
+      "languages": ["zh", "en"]
+    },
+    {
+      "concept_id": "mechanical.hardness",
+      "name": "硬度",
+      "aliases": [
+        "布氏硬度", "洛氏硬度", "维氏硬度", "硬度",
+        "hb", "hbw", "hrc", "hrb", "hv", "brinell", "rockwell", "vickers", "hardness"
+      ],
+      "parents": ["力学性能", "机械性能"],
+      "measures": ["HB", "HBW", "HRC", "HRB", "HV"],
+      "section_kind": "mechanical",
+      "conditions": [],
+      "anti_conditions": [],
+      "languages": ["zh", "en"]
+    },
+    {
+      "concept_id": "mechanical.bend",
+      "name": "弯曲",
+      "aliases": [
+        "弯曲试验", "弯曲性能", "弯曲", "弯曲角", "弯曲压头",
+        "bend test", "bending", "bend"
+      ],
+      "parents": ["力学性能", "机械性能"],
+      "measures": ["弯曲", "弯曲试验", "弯曲角", "弯曲压头直径"],
+      "section_kind": "mechanical",
+      "conditions": [],
+      "anti_conditions": [],
+      "languages": ["zh", "en"]
+    },
+    {
+      "concept_id": "chemical.composition",
+      "name": "化学成分",
+      "aliases": [
+        "化学成分", "化学成份", "熔炼分析", "成品分析", "成分",
+        "chemical composition", "composition", "product analysis", "ladle analysis"
+      ],
+      "parents": ["化学分析"],
+      "measures": [
+        "C", "Si", "Mn", "P", "S", "Cr", "Ni", "Mo", "Cu", "Al", "Ti",
+        "V", "Nb", "W", "B", "N", "O", "H", "Fe", "Zr"
+      ],
+      "section_kind": "chemical",
+      "conditions": ["熔炼分析", "成品分析"],
+      "anti_conditions": [],
+      "languages": ["zh", "en"]
+    },
+    {
+      "concept_id": "dimension.size",
+      "name": "尺寸",
+      "aliases": [
+        "外径", "壁厚", "厚度", "直径", "长度", "宽度", "尺寸", "公差", "允许偏差",
+        "diameter", "thickness", "width", "length", "tolerance", "dimension"
+      ],
+      "parents": ["尺寸外形"],
+      "measures": [],
+      "section_kind": "dimension",
+      "conditions": [],
+      "anti_conditions": [],
+      "languages": ["zh", "en"]
+    },
+    {
+      "concept_id": "clause.test_method",
+      "name": "试验方法",
+      "aliases": [
+        "试验方法", "检验方法", "检测方法", "试验标准", "取样", "抽样",
+        "复验", "检验规则", "test method", "testing method", "sampling"
+      ],
+      "parents": ["检验规则"],
+      "measures": [],
+      "section_kind": "clause",
+      "conditions": [],
+      "anti_conditions": [],
+      "languages": ["zh", "en"]
+    }
+  ]
+}

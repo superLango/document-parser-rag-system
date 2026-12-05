@@ -1,0 +1,299 @@
+{
+  "standard_id": "GB/T 3191",
+  "edition": "1998",
+  "document_sha256": "",
+  "page_count": 11,
+  "tables": [
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "编号",
+        "数量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "编号",
+        "名称"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表1 牌号、状态、规格",
+      "profile": "dimension",
+      "n_cols": 6,
+      "header_signature": [
+        "牌号",
+        "供应状态",
+        "规格,mm/圆棒直径/普通棒材",
+        "规格,mm/圆棒直径/高强度棒材",
+        "规格,mm/方棒、六角棒内切圆直径/普通棒材",
+        "规格,mm/方棒、六角棒内切圆直径/高强度棒材"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表2 棒材直径及其允许偏差",
+      "profile": "admin",
+      "n_cols": 5,
+      "header_signature": [
+        "直径",
+        "直径允许偏差/a级",
+        "直径允许偏差/b级",
+        "直径允许偏差/c级",
+        "直径允许偏差/d级"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "表3 棒材弯曲度",
+      "profile": "dimension",
+      "n_cols": 5,
+      "header_signature": [
+        "直径",
+        "弯曲度不大于/普通级/每米长度上",
+        "弯曲度不大于/普通级/全长l,m",
+        "弯曲度不大于/高精级/每米长度上",
+        "弯曲度不大于/高精级/全长l,m"
+      ],
+      "measures": [
+        "弯曲"
+      ]
+    },
+    {
+      "caption": "表4 方棒、六角棒的扭拧度",
+      "profile": "dimension",
+      "n_cols": 5,
+      "header_signature": [
+        "方棒、六角棒内切圆直径,mm",
+        "扭拧度不大于/普通级/1m长度上",
+        "扭拧度不大于/普通级/全长l,m",
+        "扭拧度不大于/高精级/1m长度上",
+        "扭拧度不大于/高精级/全长l,m"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "573"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表5 方棒、六角棒的最大圆角半径",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "mm"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表6 棒材室温纵向力学性能",
+      "profile": "mechanical_properties",
+      "n_cols": 2,
+      "header_signature": [
+        "内切圆直径",
+        "最大圆角半径"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表6 棒材室温纵向力学性能",
+      "profile": "mechanical_properties",
+      "n_cols": 7,
+      "header_signature": [
+        "牌号",
+        "供应状态",
+        "试样状态",
+        "棒材直径(方棒、六角棒内切圆直径),mm",
+        "抗拉强度σb,mpa/不小于",
+        "规定非比例伸长应力σp0.2mpa/不小于",
+        "伸长率δ5%/不小于"
+      ],
+      "measures": [
+        "抗拉强度"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "574"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表6 (完)",
+      "profile": "mechanical_properties",
+      "n_cols": 7,
+      "header_signature": [
+        "牌号",
+        "供应状态",
+        "试样状态",
+        "棒材直径(方棒、六角棒内切圆直径),mm",
+        "抗拉强度σb,mpa/不小于",
+        "规定非比例伸长应力σp0.2,mpa/不小于",
+        "伸长率δ5%/不小于"
+      ],
+      "measures": [
+        "抗拉强度"
+      ]
+    },
+    {
+      "caption": "表7 高强度铝合金棒材室温纵向力学性能",
+      "profile": "mechanical_properties",
+      "n_cols": 7,
+      "header_signature": [
+        "牌号",
+        "供应状态",
+        "试样状态",
+        "棒材直径(方棒、六角棒内切圆直径),mm",
+        "抗拉强度σb,mpa/不小于",
+        "规定非比例伸长应力σp0.2mpa/不小于",
+        "伸长率δ5%/不小于"
+      ],
+      "measures": [
+        "抗拉强度"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "575"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表8 棒材高温持久纵向力学性能",
+      "profile": "mechanical_properties",
+      "n_cols": 4,
+      "header_signature": [
+        "牌号",
+        "温度,°c",
+        "应力,mpa",
+        "保持时间,h"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表9 棒材粗晶环最大允许深度",
+      "profile": "classification",
+      "n_cols": 3,
+      "header_signature": [
+        "牌号",
+        "粗晶环深度/普通级",
+        "粗晶环深度/高精级"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "576"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表10 棒材室温纵向力学性能取样个数",
+      "profile": "heat_treatment",
+      "n_cols": 4,
+      "header_signature": [
+        "牌号/7a04,7a09,2a02,2a06,2a11,2a12,2a13,2a16",
+        "棒材直径(内切圆直径),mm/≤50/>50",
+        "取样个数(根/批或根/热处理炉)/%(根数的)/5/2",
+        "取样个数(根/批或根/热处理炉)/最少个数/2"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "577"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表11 棒材低倍试样取样个数",
+      "profile": "inspection",
+      "n_cols": 3,
+      "header_signature": [
+        "牌号",
+        "取样个数",
+        "取样个数"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "578"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "579"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 6,
+      "header_signature": [
+        "新牌号",
+        "旧牌号",
+        "新牌号",
+        "旧牌号",
+        "新牌号",
+        "旧牌号"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 4,
+      "header_signature": [
+        "新状态",
+        "旧状态",
+        "新状态",
+        "旧状态"
+      ],
+      "measures": []
+    }
+  ],
+  "recipe_pins": {
+    "dimension_v1": "1.0.2",
+    "mechanical_properties_v1": "1.6.115",
+    "classification_v1": "1.0.3",
+    "heat_treatment_v1": "1.0.0",
+    "inspection_rules_v1": "1.1.0"
+  },
+  "sample_doc_id": "5fe3f2ca-8c49-455b-b89f-4a532dffc20f",
+  "created_at": "2026-11-24T16:01:53+00:00"
+}

@@ -1,0 +1,2890 @@
+{
+  "standard_id": "GB/T 713.7",
+  "edition": "2023",
+  "document_sha256": "",
+  "page_count": 29,
+  "tables": [
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "ics",
+        "77.140.50"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "ccsh",
+        "46"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "gb/t713.7-2023"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "代替gb/t24511-2017"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "steelplate,sheetandstripforpressureequipments-part7:stainlesssteelandheatresistingsteel",
+        "steelplate,sheetandstripforpressureequipments-part7:stainlesssteelandheatresistingsteel"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "2023-08-06发布"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "2024-03-01",
+        "实施"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "国家市场监督管理总局",
+        "发布"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "前言"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "第1部分:一般要求;",
+        "第1部分:一般要求;"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "第3部分:规定低温性能的低合金钢;"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "第6部分:调质高强度钢;"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "本文件起草单位:山西太钢不锈钢股份有限公司、冶金工业信息标准研究院、青拓集团有限公司、山东泰山钢铁集团有限公司、中国石化工程建设有限公司、中石化广州工程有限公司、合肥通用机械研究院有限公司、青岛德固特节能装备股份有限公司。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "gb/t24511-2009,gb/t24511-2017。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "项目"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "引言"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "ii"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "1",
+        "范围"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "2",
+        "规范性引用文件"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.5",
+        "钢铁",
+        "酸溶硅和全硅含量的测定",
+        "还原型硅钼酸盐分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.9",
+        "钢铁及合金",
+        "铝含量的测定",
+        "铬天青s分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.11",
+        "钢铁及合金",
+        "铬含量的测定",
+        "可视滴定或电位滴定法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.18",
+        "钢铁及合金化学分析方法",
+        "硫代硫酸钠分离-碘量法测定铜量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.23",
+        "钢铁及合金",
+        "镍含量的测定",
+        "丁二酮肟分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.25",
+        "钢铁及合金化学分析方法",
+        "丁二酮肟重量法测定镍量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.26",
+        "钢铁及合金",
+        "钼含量的测定",
+        "硫氰酸盐分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.28",
+        "钢铁及合金化学分析方法",
+        "α-安息香肟重量法测定钼量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.30",
+        "钢铁及合金化学分析方法",
+        "对-溴苦杏仁酸沉淀分离-偶氮胂iii分光光度法测定锆量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.33",
+        "钢铁及合金化学分析方法",
+        "萃取分离-偶氮氯膦ma光度法测定铈量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.36",
+        "钢铁及合金化学分析方法",
+        "蒸馏分离-中和滴定法测定氮量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.40",
+        "钢铁及合金",
+        "铌含量的测定",
+        "氯磺酚s分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.43",
+        "钢铁及合金",
+        "钨含量的测定",
+        "重量法和分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.58",
+        "钢铁及合金化学分析方法",
+        "亚砷酸钠-亚硝酸钠滴定法测定锰量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.59",
+        "钢铁及合金",
+        "磷含量的测定",
+        "铋磷钼蓝分光光度法和锑磷钼蓝分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.60",
+        "钢铁及合金化学分析方法",
+        "高氯酸脱水重量法测定硅含量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.62",
+        "钢铁及合金化学分析方法",
+        "乙酸丁酯萃取光度法测定磷量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t223.68",
+        "钢铁及合金化学分析方法",
+        "管式炉内燃烧后碘酸钾滴定法测定硫含量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.69",
+        "钢铁及合金",
+        "碳含量的测定",
+        "管式炉内燃烧后气体容量法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t223.84",
+        "钢铁及合金",
+        "钛含量的测定",
+        "二安替比林甲烷分光光度法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t228.1",
+        "金属材料",
+        "拉伸试验",
+        "第1部分:室温试验方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t229",
+        "金属材料",
+        "夏比摆锤冲击试验方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "1"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t230.1",
+        "金属材料",
+        "洛氏硬度试验",
+        "第1部分:试验方法"
+      ],
+      "measures": [
+        "洛氏硬度"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t231.1",
+        "金属材料",
+        "布氏硬度试验",
+        "第1部分:试验方法"
+      ],
+      "measures": [
+        "布氏硬度"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t232",
+        "金属材料",
+        "弯曲试验方法"
+      ],
+      "measures": [
+        "弯曲"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "gb/t708",
+        "冷轧钢板和钢带的尺寸、外形、重量及允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "gb/t709",
+        "热轧钢板和钢带的尺寸、外形、重量及允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t713.1",
+        "承压设备用钢板和钢带",
+        "第1部分:一般要求"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t2975",
+        "钢及钢产品",
+        "力学性能试验取样位置及试样制备"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t4334",
+        "金属和合金的腐蚀",
+        "奥氏体及铁素体-奥氏体(双相)不锈钢晶间腐蚀试验方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t4340.1",
+        "金属材料",
+        "维氏硬度试验",
+        "第1部分:试验方法"
+      ],
+      "measures": [
+        "维氏硬度"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "gb/t6394",
+        "金属平均晶粒度测定方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t11170",
+        "不锈钢",
+        "多元素含量的测定",
+        "火花放电原子发射光谱法(常规法)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "gb/t13305",
+        "不锈钢中α-相面积含量金相测定法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "gb/t20066",
+        "钢和铁",
+        "化学成分测定用试样的取样和制样方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t20123",
+        "钢铁",
+        "总碳硫含量的测定",
+        "高频感应炉燃烧后红外吸收法(常规方法)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 4,
+      "header_signature": [
+        "gb/t20124",
+        "钢铁",
+        "氮含量的测定",
+        "惰性气体熔融热导法(常规方法)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "gb/t21433",
+        "不锈钢压力容器晶间腐蚀敏感性检验"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "3",
+        "术语和定义"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "内容"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "5",
+        "分类及代号"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "a)",
+        "厚度普通精度(pt.a);"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "b)厚度较高精度(pt.b)。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 1,
+      "header_signature": [
+        "尺寸、外形、重量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.1",
+        "尺寸及允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.1.1",
+        "尺寸范围"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "2"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 2,
+      "header_signature": [
+        "表1",
+        "公称尺寸范围"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 3,
+      "header_signature": [
+        "产品类别",
+        "公称厚度a",
+        "公称宽度"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.1.2",
+        "厚度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "参数",
+        "说明"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表2",
+        "热轧厚钢板厚度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 8,
+      "header_signature": [
+        "公称厚度",
+        "公称宽度/≤1000/pt.a",
+        "公称宽度/≤1000/pt.b",
+        "公称宽度/>1000~1500/pt.a",
+        "公称宽度/>1000~1500/pt.b",
+        "公称宽度/>1500~2500/pt.a",
+        "公称宽度/>1500~2500/pt.b",
+        "公称宽度/>2500"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表3",
+        "热轧钢板及钢带厚度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 9,
+      "header_signature": [
+        "公称厚度",
+        "公称宽度/≤1200/pt.a",
+        "公称宽度/≤1200/pt.b",
+        "公称宽度/>1200~1500/pt.a",
+        "公称宽度/>1200~1500/pt.b",
+        "公称宽度/>1500~1800/pt.a",
+        "公称宽度/>1500~1800/pt.b",
+        "公称宽度/>1800~2100/pt.a",
+        "公称宽度/>1800~2100/pt.b"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "3"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表3",
+        "热轧钢板及钢带厚度允许偏差(续)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 9,
+      "header_signature": [
+        "公称厚度",
+        "公称宽度/≤1200/pt.a",
+        "公称宽度/≤1200/pt.b",
+        "公称宽度/>1200~1500/pt.a",
+        "公称宽度/>1200~1500/pt.b",
+        "公称宽度/>1500~1800/pt.a",
+        "公称宽度/>1500~1800/pt.b",
+        "公称宽度/>1800~2100/pt.a",
+        "公称宽度/>1800~2100/pt.b"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表4",
+        "冷轧钢板及钢带厚度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 4,
+      "header_signature": [
+        "公称厚度",
+        "公称宽度",
+        "公称宽度",
+        "公称宽度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.1.3",
+        "宽度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "4"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表5",
+        "热轧厚钢板的宽度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 6 切边的热轧钢板及钢带的宽度允许偏差",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "公称厚度",
+        "公称宽度",
+        "宽度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 6 切边的热轧钢板及钢带的宽度允许偏差",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 6 切边的热轧钢板及钢带的宽度允许偏差",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "公称宽度",
+        "宽度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 7 冷轧钢板及钢带的宽度允许偏差",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "公称厚度",
+        "宽度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 7 冷轧钢板及钢带的宽度允许偏差",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 7 冷轧钢板及钢带的宽度允许偏差",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.1.4",
+        "长度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 8 热轧厚钢板、热轧卷切钢板、冷轧卷切钢板的长度允许偏差",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "热轧厚钢板、热轧卷切钢板、冷轧卷切钢板的长度允许偏差应符合表8的规定。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 8 热轧厚钢板、热轧卷切钢板、冷轧卷切钢板的长度允许偏差",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 8 热轧厚钢板、热轧卷切钢板、冷轧卷切钢板的长度允许偏差",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "产品类别",
+        "公称长度l",
+        "长度允许偏差"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 8 热轧厚钢板、热轧卷切钢板、冷轧卷切钢板的长度允许偏差",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "5"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2",
+        "外形"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 9 热轧厚钢板、热轧钢带及卷切钢板、冷轧钢带及卷切钢板的镰刀弯",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.1",
+        "镰刀弯"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 9 热轧厚钢板、热轧钢带及卷切钢板、冷轧钢带及卷切钢板的镰刀弯",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 9 热轧厚钢板、热轧钢带及卷切钢板、冷轧钢带及卷切钢板的镰刀弯",
+      "profile": "classification",
+      "n_cols": 5,
+      "header_signature": [
+        "产品类别",
+        "公称长度",
+        "边缘状态",
+        "测量长度",
+        "镰刀弯"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.2",
+        "切斜度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "6.2.2.1热轧厚钢板、热轧卷切钢板的切斜度应不大于其公称宽度的1%。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.2.2",
+        "冷轧卷切钢板的切斜度应不大于其公称宽度的0.5%。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.3",
+        "不平度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "标题"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "表10",
+        "热轧厚钢板的不平度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 2,
+      "header_signature": [
+        "公称厚度",
+        "每米不平度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "表11",
+        "热轧卷切钢板的不平度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 3,
+      "header_signature": [
+        "公称厚度",
+        "公称宽度",
+        "不平度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "6"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 12 冷轧卷切钢板的不平度",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "单位为毫米"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 12 冷轧卷切钢板的不平度",
+      "profile": "dimension",
+      "n_cols": 3,
+      "header_signature": [
+        "公称长度",
+        "不平度/普通级",
+        "不平度/较高级"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 12 冷轧卷切钢板的不平度",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.4",
+        "塔形"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.4.1",
+        "塔形:钢带在卷取过程中出现的边部不在同一垂直平面的现象,见图1。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "a)",
+        "内塔形"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "b)",
+        "层间塔形"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "c)",
+        "外塔形"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "inspection",
+      "n_cols": 2,
+      "header_signature": [
+        "图1",
+        "常见钢带的塔形形貌"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "标题",
+        "内容"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.4.3",
+        "热轧切边钢带的塔形应不大于30.0mm,冷轧切边钢带的塔形应不大于20.0mm。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.2.4.4",
+        "不切边钢带的塔形应不大于70.0mm。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "6.3",
+        "重量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7",
+        "技术要求"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.1",
+        "制造方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "7.1.1钢的制造方法应符合gb/t713.1的规定。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.2",
+        "化学成分"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.2.1",
+        "钢的统一数字代号、牌号及化学成分(熔炼分析)应符合表13~表15的规定。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.2.2",
+        "钢板和钢带的成品化学成分允许偏差及点蚀当量指数应符合gb/t713.1的规定。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "7"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "chemical_composition",
+      "n_cols": 2,
+      "header_signature": [
+        "表13",
+        "奥氏体型不锈钢的化学成分"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "chemical_composition",
+      "n_cols": 14,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "化学成分(质量分数)/%/c",
+        "化学成分(质量分数)/%/si",
+        "化学成分(质量分数)/%/mn",
+        "化学成分(质量分数)/%/p",
+        "化学成分(质量分数)/%/s",
+        "化学成分(质量分数)/%/cr",
+        "化学成分(质量分数)/%/ni",
+        "化学成分(质量分数)/%/mo",
+        "化学成分(质量分数)/%/cu",
+        "化学成分(质量分数)/%/n",
+        "化学成分(质量分数)/%/其他",
+        "化学成分(质量分数)/%"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "8"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "chemical_composition",
+      "n_cols": 14,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "化学成分(质量分数)/%/c",
+        "化学成分(质量分数)/%/si",
+        "化学成分(质量分数)/%/mn",
+        "化学成分(质量分数)/%/p",
+        "化学成分(质量分数)/%/s",
+        "化学成分(质量分数)/%/cr",
+        "化学成分(质量分数)/%/ni",
+        "化学成分(质量分数)/%/mo",
+        "化学成分(质量分数)/%/cu",
+        "化学成分(质量分数)/%/n",
+        "化学成分(质量分数)/%/其他",
+        ""
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "chemical_composition",
+      "n_cols": 13,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "化学成分(质量分数)/%/c",
+        "化学成分(质量分数)/%/si",
+        "化学成分(质量分数)/%/mn",
+        "化学成分(质量分数)/%/p",
+        "化学成分(质量分数)/%/s",
+        "化学成分(质量分数)/%/cr",
+        "化学成分(质量分数)/%/ni",
+        "化学成分(质量分数)/%/mo",
+        "化学成分(质量分数)/%/cu",
+        "化学成分(质量分数)/%/n",
+        "其他"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "chemical_composition",
+      "n_cols": 13,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "化学成分(质量分数)/%/c",
+        "化学成分(质量分数)/%/si",
+        "化学成分(质量分数)/%/mn",
+        "化学成分(质量分数)/%/p",
+        "化学成分(质量分数)/%/s",
+        "化学成分(质量分数)/%/cr",
+        "化学成分(质量分数)/%/ni",
+        "化学成分(质量分数)/%/mo",
+        "化学成分(质量分数)/%/cu",
+        "化学成分(质量分数)/%/n",
+        "化学成分(质量分数)/%/其他"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "chemical_composition",
+      "n_cols": 13,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "化学成分(质量分数)/%/c",
+        "化学成分(质量分数)/%/si",
+        "化学成分(质量分数)/%/mn",
+        "化学成分(质量分数)/%/p",
+        "化学成分(质量分数)/%/s",
+        "化学成分(质量分数)/%/cr",
+        "化学成分(质量分数)/%/ni",
+        "化学成分(质量分数)/%/mo",
+        "化学成分(质量分数)/%/n",
+        "化学成分(质量分数)/%/其他",
+        "化学成分(质量分数)/%"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 25,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "规定塑性延伸强度rp0.2/mpa",
+        "规定塑性延伸强度rp0.2/mpa",
+        "规定塑性延伸强度rp0.2/mpa",
+        "规定塑性延伸强度rp0.2/mpa",
+        "规定塑性延伸强度rp1.0/mpa",
+        "规定塑性延伸强度rp1.0/mpa",
+        "规定塑性延伸强度rp1.0/mpa",
+        "规定塑性延伸强度rp1.0/mpa",
+        "抗拉强度rm/mpa",
+        "抗拉强度rm/mpa",
+        "抗拉强度rm/mpa",
+        "抗拉强度rm/mpa",
+        "断后伸长率b/a/%",
+        "断后伸长率b/a/%",
+        "断后伸长率b/a/%",
+        "断后伸长率b/a/%",
+        "冲击吸收能量(kv2)/j",
+        "冲击吸收能量(kv2)/j",
+        "冲击吸收能量(kv2)/j",
+        "冲击吸收能量(kv2)/j",
+        "硬度值",
+        "硬度值",
+        "硬度值"
+      ],
+      "measures": [
+        "规定塑性延伸强度",
+        "rp0.2",
+        "rp1.0",
+        "抗拉强度",
+        "rm",
+        "断后伸长率",
+        "a",
+        "冲击吸收能量",
+        "kv2"
+      ]
+    },
+    {
+      "caption": "表 16 经固溶处理的奥氏体型钢室温下的力学性能（续）",
+      "profile": "mechanical_properties",
+      "n_cols": 12,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "规定塑性延伸强度rp0.2/mpa/不小于",
+        "规定塑性延伸强度rp1.0/mpa/不小于",
+        "抗拉强度rm/mpa/不小于",
+        "断后伸长率a/%/不小于",
+        "冲击吸收能量(kv2)/j/不小于",
+        "冲击吸收能量(kv2)/j/不小于",
+        "冲击吸收能量(kv2)/j/不小于",
+        "硬度值/hbw/不大于",
+        "硬度值/hrb/不大于",
+        "硬度值/hv/不大于"
+      ],
+      "measures": [
+        "规定塑性延伸强度",
+        "rp0.2",
+        "rp1.0",
+        "抗拉强度",
+        "rm",
+        "断后伸长率",
+        "a",
+        "冲击吸收能量",
+        "kv2",
+        "hbw",
+        "hrb",
+        "hv"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表17",
+        "经固溶处理的奥氏体-铁素体型钢的室温力学性能"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 18 经退火处理的铁素体型钢室温下的力学性能和工艺性能",
+      "profile": "mechanical_properties",
+      "n_cols": 9,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "牌号",
+        "拉伸试验/规定塑性延伸强度rp0.2/mpa/不小于",
+        "拉伸试验/抗拉强度rm/mpa/不小于",
+        "拉伸试验/断后伸长率a/a/%/不小于",
+        "硬度试验/hbw/不大于",
+        "硬度试验/hrc/不大于",
+        ""
+      ],
+      "measures": [
+        "规定塑性延伸强度",
+        "rp0.2",
+        "抗拉强度",
+        "rm",
+        "断后伸长率",
+        "a",
+        "hbw",
+        "hrc"
+      ]
+    },
+    {
+      "caption": "表 18 经退火处理的铁素体型钢室温下的力学性能和工艺性能",
+      "profile": "mechanical_properties",
+      "n_cols": 9,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "拉伸试验",
+        "拉伸试验",
+        "拉伸试验",
+        "硬度试验",
+        "硬度试验",
+        "硬度试验",
+        "弯曲试验b"
+      ],
+      "measures": [
+        "弯曲"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "12"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 18 经退火处理的铁素体型钢室温下的力学性能和工艺性能（续）",
+      "profile": "mechanical_properties",
+      "n_cols": 9,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "拉伸试验",
+        "拉伸试验",
+        "拉伸试验",
+        "硬度试验",
+        "硬度试验",
+        "硬度试验",
+        "弯曲试验b"
+      ],
+      "measures": [
+        "弯曲"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.4.5",
+        "部分牌号的高温力学性能见附录d和附录e。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.4.5",
+        "部分牌号的高温力学性能见附录d和附录e。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.5",
+        "晶间腐蚀试验"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "经需方要求,奥氏体不锈钢、奥氏体-铁素体型不锈钢、铁素体型不锈钢可进行晶间腐蚀试验,试验方法和评定标准应在合同中注明。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.6",
+        "晶粒度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.7",
+        "表面加工及质量要求"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 3,
+      "header_signature": [
+        "类型",
+        "材料",
+        "加工类型"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "钢板及钢带的表面加工类型见表19,需方应根据使用需求指定加工类型,并在合同中注明。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.7.2",
+        "表面质量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "参数",
+        "说明"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "钢板和钢带不应存在有影响使用的缺陷。经酸洗后的钢板及钢带表面不应有氧化皮及过酸洗。允许对钢板表面局部缺陷进行修磨清理,但应保证钢板的最小厚度。由于钢带一般没有除掉缺陷的机会,允许带有少量不正常的部分。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "表19",
+        "表面加工类型"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 5,
+      "header_signature": [
+        "类别",
+        "简称",
+        "加工类型",
+        "表面状态",
+        "说明"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "13"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "表19",
+        "表面加工类型(续)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 5,
+      "header_signature": [
+        "类别",
+        "简称",
+        "加工类型",
+        "表面状态",
+        "说明"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "材料",
+        "性能"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.7.2.2.1",
+        "钢板不应有影响使用的缺陷。允许有个别深度小于厚度公差之半的轻微麻点、擦划伤、压痕、凹坑、辊印和色差等不影响使用的缺陷。允许局部修磨,但应保证钢板最小厚度。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.7.2.2.2",
+        "钢带不应有影响使用的缺陷。但成卷交货的钢带由于一般没有除去缺陷的机会,允许有少量不正常的部分。对不经抛光的钢带,表面允许有个别深度小于厚度公差之半的轻微麻点、擦划伤、压痕、凹坑、辊印和色差。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.7.2.2.3",
+        "钢带边缘应平整。切边钢带边缘不应有深度大于宽度公差之半的切割不齐和大于钢带厚度公差的毛刺;不切边钢带不应有大于宽度公差的裂边。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "7.8",
+        "特殊要求"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8",
+        "试验方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 20 检验项目、取样数量、取样方法及部位和试验方法",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "8.1钢的化学成分试验一般按gb/t11170、gb/t20123、gb/t20124或通用的方法进行,仲裁时应按gb/t223.5、gb/t223.9、gb/t223.11、gb/t223.18、gb/t223.19、gb/t223.23、gb/t223.25、gb/t223.26、gb/t223.28、gb/t223.30、gb/t223.33、gb/t223.36、gb/t223.40、gb/t223.43、gb/t223.58、gb/t223.59、gb/t223.60、gb/t223.62、gb/t223.68、gb/t223.69、gb/t223.84的规定进行。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 20 检验项目、取样数量、取样方法及部位和试验方法",
+      "profile": "inspection",
+      "n_cols": 5,
+      "header_signature": [
+        "序号",
+        "检验项目",
+        "取样数量",
+        "取样方法及部位",
+        "试验方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "14"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "dimension",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3",
+        "尺寸及外形测量方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.1",
+        "尺寸测量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.1.1",
+        "厚度测量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.1.1.1",
+        "热轧钢板及钢带、冷轧钢板及钢带"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "不切边状态距轧制边不小于40.0mm处任意点测量;切边状态距剪切边不小于25.0mm处任意点测量。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "型号",
+        "热轧厚钢板"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "切边状态边部(纵边和横边)不小于25.0mm处测量。不切边状态测量部位由供需双方协议。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.1.2",
+        "宽度测量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.2",
+        "外形测量"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.2.1",
+        "镰刀弯"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "标引序号和符号说明:",
+        "标引序号和符号说明:"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "图2",
+        "镰刀弯测量方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.2.2",
+        "切斜度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "测量方法见图3。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "图3",
+        "切斜度测量方法"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "15"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.2.3",
+        "钢板不平度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "8.3.2.3.2",
+        "对于热轧厚钢板:用一根长度为1000mm或2000mm的直尺,在距热轧厚钢板纵边至少25.0mm和距横边至少200mm区域内的任何方向,测量钢板上表面与直尺之间的最大距离(见图4)。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "9",
+        "检验规则"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "9.1",
+        "钢板和钢带的检验由供方质量检验部门进行。"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "参数",
+        "说明"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 2,
+      "header_signature": [
+        "10",
+        "包装、标志及质量证明书"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "16"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "附录a"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "(规范性)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "不锈钢的密度值"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "不锈钢的密度值见表a.1。"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "a.1",
+        "不锈钢的密度值"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 3,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "密度(20°c)/(kg/dm3)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "17"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表a.1",
+        "不锈钢的密度值(续)"
+      ],
+      "measures": [
+        "a"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 3,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "密度(20°c)/(kg/dm3)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "18"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "附录",
+        "b"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "(资料性)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 5,
+      "header_signature": [
+        "不锈钢牌号",
+        "对照表",
+        "",
+        "",
+        ""
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 5,
+      "header_signature": [
+        "统一数字代号",
+        "gb/t20878",
+        "astma240/240m",
+        "jisg4304jisg4305",
+        "en10028-7en10088-1"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "19"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "classification",
+      "n_cols": 5,
+      "header_signature": [
+        "表b.1",
+        "不锈钢牌号对照(续)",
+        "",
+        "",
+        ""
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "20"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "附录",
+        "c"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "(资料性)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "heat_treatment",
+      "n_cols": 1,
+      "header_signature": [
+        "不锈钢的热处理制度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "heat_treatment",
+      "n_cols": 2,
+      "header_signature": [
+        "表c.1",
+        "奥氏体型钢的热处理制度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "heat_treatment",
+      "n_cols": 3,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "热处理温度及冷却方式"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表c.2",
+        "奥氏体-铁素体型钢的热处理制度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "heat_treatment",
+      "n_cols": 3,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "热处理温度及冷却方式"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "21"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "表 C.2 奥氏体-铁素体型钢的热处理制度（续）",
+      "profile": "heat_treatment",
+      "n_cols": 3,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "热处理温度及冷却方式"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "heat_treatment",
+      "n_cols": 2,
+      "header_signature": [
+        "表c.3",
+        "铁素体型钢的热处理制度"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "heat_treatment",
+      "n_cols": 3,
+      "header_signature": [
+        "统一数字代号",
+        "牌号",
+        "退火处理温度及冷却方式"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "22"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "附录",
+        "d"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "(资料性)"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "高温力学性能"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 2,
+      "header_signature": [
+        "材料",
+        "高温力学性能"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表d.1",
+        "高温力学性能"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 13,
+      "header_signature": [
+        "统一数字代号",
+        "钢号",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c",
+        "规定塑性延伸强度rp0.2/mpa,不小于/试验温度/°c"
+      ],
+      "measures": [
+        "规定塑性延伸强度",
+        "rp0.2"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "23"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "附录",
+        "e"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表e.1",
+        "固溶态下最小规定0.2%比例极限强度rp0.2"
+      ],
+      "measures": [
+        "rp0.2"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表e.1",
+        "固溶态下最小规定0.2%比例极限强度rp0.2"
+      ],
+      "measures": [
+        "rp0.2"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 15,
+      "header_signature": [
+        "统一数字代号",
+        "钢种",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        "0.2%比例极限强度rp0.2/mpa/温度/°c",
+        ""
+      ],
+      "measures": [
+        "rp0.2"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表e.2",
+        "固溶态下最小规定1.0%比例极限强度rp1.0"
+      ],
+      "measures": [
+        "rp1.0"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 15,
+      "header_signature": [
+        "统一数字代号",
+        "钢种",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c",
+        "1.0%比例极限强度rp1.0/mpa/温度/°c"
+      ],
+      "measures": [
+        "rp1.0"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表e.3",
+        "固溶态下最小规定抗拉强度rm"
+      ],
+      "measures": [
+        "抗拉强度",
+        "rm"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 15,
+      "header_signature": [
+        "统一数字代号",
+        "钢种",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c",
+        "抗拉强度rm/mpa/温度/°c"
+      ],
+      "measures": [
+        "抗拉强度",
+        "rm"
+      ]
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "24"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表e.4",
+        "固溶态下最小规定1%(塑性)蠕变断裂强度rkm10000"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 15,
+      "header_signature": [
+        "统一数字代号",
+        "钢种",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm10000/mpa/温度/°c"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表e.5",
+        "固溶态下最小规定1%(塑性)蠕变断裂强度rkm100000"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 15,
+      "header_signature": [
+        "统一数字代号",
+        "钢种",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c",
+        "1%(塑性)蠕变断裂强度rkm100000/mpa/温度/°c"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 2,
+      "header_signature": [
+        "表e.6",
+        "固溶态下最小规定1%(塑性)蠕变应变强度ra1,1000"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "mechanical_properties",
+      "n_cols": 15,
+      "header_signature": [
+        "统一数字代号",
+        "钢种",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c",
+        "1%(塑性)蠕变应变强度ral10000/mpa/温度/°c"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "25"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 1,
+      "header_signature": [
+        "参考文献"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "[1]",
+        "gb/t3280",
+        "不锈钢冷轧钢板和钢带"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "[1]",
+        "gb/t3280",
+        "不锈钢冷轧钢板和钢带"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "[6]",
+        "en10028-7",
+        "flatproductsmadeofsteelsforpressurepurposes-part7:stainlesssteels"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "[8]",
+        "jisg4304",
+        "hot-rolledstainlesssteelplate,sheetandstrip"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "admin",
+      "n_cols": 3,
+      "header_signature": [
+        "[9]",
+        "jisg4305",
+        "cold-rolledstainlesssteelplate,sheetandstrip"
+      ],
+      "measures": []
+    },
+    {
+      "caption": "",
+      "profile": "unknown",
+      "n_cols": 1,
+      "header_signature": [
+        "26"
+      ],
+      "measures": []
+    }
+  ],
+  "recipe_pins": {
+    "dimension_v1": "1.0.2",
+    "classification_v1": "1.0.3",
+    "inspection_rules_v1": "1.1.0",
+    "chemical_composition_v1": "1.1.229",
+    "mechanical_properties_v1": "1.6.115",
+    "heat_treatment_v1": "1.0.0"
+  },
+  "sample_doc_id": "b4363084-c2c8-485d-a587-c053e5d536ff",
+  "created_at": "2026-11-24T01:57:45+00:00"
+}

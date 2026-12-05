@@ -1,0 +1,29 @@
+# local config
+.env
+*.local
+
+# python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# node / frontend
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# pipeline runtime
+pipeline/tasks/
+pipeline/ocr_cache/
+pipeline/**/*.log
+
+# temporary
+*.bak
+*.bak_*
+.tmp*
+*.tgz

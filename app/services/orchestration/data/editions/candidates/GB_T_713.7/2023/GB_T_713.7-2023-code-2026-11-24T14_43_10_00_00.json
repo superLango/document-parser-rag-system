@@ -1,0 +1,49 @@
+{
+  "candidate_id": "GB/T 713.7-2023-code-2026-11-24T14:43:10+00:00",
+  "standard_id": "GB/T 713.7",
+  "edition": "2023",
+  "level": "L3",
+  "recipe_id": "",
+  "base_version": "",
+  "candidate_version": "",
+  "reasons": [
+    "missing_table: 项目 table expected by the edition profile was not found",
+    "missing_table: 内容 table expected by the edition profile was not found",
+    "missing_table: 7.2.2,钢板和钢带的成品化学成分允许偏差及点蚀当量指数应符合gb/t713.1的规定。 table expected by the edition profile was not found",
+    "profile_changed: 8 profile admin -> unknown",
+    "missing_table: 7.7,表面加工及质量要求 table expected by the edition profile was not found",
+    "missing_table: 参数,说明 table expected by the edition profile was not found",
+    "profile_changed: 不锈钢的密度值 profile admin -> unknown",
+    "missing_table: 不锈钢牌号,对照表, table expected by the edition profile was not found",
+    "missing_table: 表c.3,铁素体型钢的热处理制度 table expected by the edition profile was not found",
+    "missing_table: 材料,高温力学性能 table expected by the edition profile was not found"
+  ],
+  "manifest": {},
+  "diff": {
+    "missing_tables": [
+      "项目",
+      "内容",
+      "7.2.2,钢板和钢带的成品化学成分允许偏差及点蚀当量指数应符合gb/t713.1的规定。",
+      "7.7,表面加工及质量要求",
+      "参数,说明",
+      "不锈钢牌号,对照表,",
+      "表c.3,铁素体型钢的热处理制度",
+      "材料,高温力学性能"
+    ],
+    "profile_changes": [
+      "8: profile admin -> unknown",
+      "不锈钢的密度值: profile admin -> unknown"
+    ]
+  },
+  "unresolved": [],
+  "verification": [
+    "write a code patch against parser/OCR",
+    "sandbox replay on the new edition",
+    "regression run on the previous edition",
+    "human diff review before promotion"
+  ],
+  "status": "pending_sandbox",
+  "created_at": "2026-11-24T14:43:10+00:00",
+  "requires_sandbox": true,
+  "requires_human": true
+}

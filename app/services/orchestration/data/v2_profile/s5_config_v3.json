@@ -1,0 +1,89 @@
+{
+  "generic": {
+    "record_model": {
+      "granularity": "grade_x_item",
+      "key_fields": ["材料牌号", "项目名称"],
+      "dedupe_fields": ["材料牌号", "项目名称"]
+    },
+    "cross_standard": {"policy": "literal"},
+    "field_keywords": {
+      "材料牌号": ["牌号", "Grade", "Designation", "UNS", "钢号"],
+      "项目名称": ["项目", "指标", "性能", "元素", "强度", "屈服", "伸长", "冲击", "硬度", "弯曲", "晶粒", "夹杂", "组织", "脱碳", "淬透"],
+      "标准要求": ["≥", "≤", "不大于", "不小于", "规定", "要求", "级", "余量"],
+      "单位": ["MPa", "%", "J", "mm", "HBW", "HRC", "HV", "℃", "°C", "级", "KJ"],
+      "试验方法": ["试验方法", "方法", "按", "ASTM", "GB/T", "ISO", "进行", "测定", "分析"],
+      "尺寸厚度": ["厚度", "直径", "尺寸", "规格", "mm", "毫米", "外径", "壁厚"],
+      "试样状态": ["状态", "热处理", "交货", "固溶", "时效", "淬火", "回火"],
+      "取样位置": ["取样位置", "取样部位", "部位", "位置"],
+      "取样方向": ["取样方向", "方向", "纵向", "横向", "切向"],
+      "试验温度": ["试验温度", "温度", "℃", "°C", "室温", "高温", "低温"],
+      "取样数量": ["取样数量", "数量", "每批", "每炉", "每件", "个试样", "个/"],
+      "取样说明": ["取样", "制样", "复验", "复试", "试样制备"]
+    },
+    "field_negative_keywords": {
+      "尺寸厚度": ["取样位置", "取样方向", "试验温度"],
+      "试验温度": ["取样温度"]
+    },
+    "slots": {
+      "材料牌号": {"source_kinds": ["table_cell", "clause_span"], "required": "warn", "allow_common": true},
+      "项目名称": {"source_kinds": ["table_cell", "clause_span"], "required": "block", "allow_common": false},
+      "标准要求": {"source_kinds": ["table_cell", "clause_span"], "required": "block", "allow_common": false},
+      "单位": {"source_kinds": ["header_unit", "table_cell", "clause_span"], "required": "warn", "allow_common": false},
+      "试验方法": {"source_kinds": ["clause_span"], "required": "warn", "allow_common": true},
+      "尺寸厚度": {"source_kinds": ["table_cell", "header_unit", "clause_span"], "required": "warn", "allow_common": true},
+      "试样状态": {"source_kinds": ["clause_span"], "required": "warn", "allow_common": true},
+      "取样位置": {"source_kinds": ["clause_span"], "required": "warn", "allow_common": true},
+      "取样方向": {"source_kinds": ["clause_span"], "required": "warn", "allow_common": true},
+      "试验温度": {"source_kinds": ["table_cell", "clause_span"], "required": "warn", "allow_common": false},
+      "取样数量": {"source_kinds": ["clause_span"], "required": "warn", "allow_common": true},
+      "取样说明": {"source_kinds": ["clause_span"], "required": "warn", "allow_common": true}
+    },
+    "column_roles": ["item", "measure", "condition", "ignore"],
+    "clause_roles": ["requirement", "method", "sampling", "condition", "reference"]
+  },
+  "categories": {
+    "化学成分": {
+      "not_applicable": ["试验温度", "试样状态", "取样位置", "取样方向", "取样数量", "取样说明", "尺寸厚度"],
+      "slot_overrides": {
+        "试样状态": {"allow_common": false},
+        "取样位置": {"allow_common": false, "source_kinds": ["clause_span"]},
+        "取样方向": {"allow_common": false, "source_kinds": ["clause_span"]},
+        "取样数量": {"allow_common": false, "source_kinds": ["clause_span"]},
+        "取样说明": {"allow_common": false},
+        "试验温度": {"allow_common": false}
+      }
+    },
+    "无损检测": {
+      "record_model": {"granularity": "clause", "key_fields": ["项目名称"], "dedupe_fields": ["项目名称"]},
+      "cross_standard": {"policy": "cross_standard_ref"},
+      "not_applicable": ["试样状态", "取样位置", "取样方向", "取样数量", "试验温度"],
+      "slot_overrides": {
+        "取样位置": {"allow_common": false},
+        "取样方向": {"allow_common": false},
+        "取样数量": {"allow_common": false},
+        "试验温度": {"allow_common": false},
+        "试样状态": {"allow_common": false}
+      }
+    },
+    "探伤": {
+      "record_model": {"granularity": "clause", "key_fields": ["项目名称"], "dedupe_fields": ["项目名称"]},
+      "cross_standard": {"policy": "cross_standard_ref"},
+      "not_applicable": ["试样状态", "取样位置", "取样方向", "取样数量", "试验温度"],
+      "slot_overrides": {
+        "取样位置": {"allow_common": false},
+        "取样方向": {"allow_common": false},
+        "取样数量": {"allow_common": false},
+        "试验温度": {"allow_common": false},
+        "试样状态": {"allow_common": false}
+      }
+    },
+    "室温拉伸": {
+      "not_applicable": ["试验温度"],
+      "slot_overrides": {"试验温度": {"allow_common": false}}
+    },
+    "弯曲": {
+      "not_applicable": ["试验温度", "试样状态"],
+      "slot_overrides": {"试验温度": {"allow_common": false}}
+    }
+  }
+}
