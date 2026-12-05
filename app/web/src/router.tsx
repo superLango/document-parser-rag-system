@@ -16,7 +16,6 @@ export const router = createBrowserRouter([
     element: <IntegrationTaskPage />
   },
   {
-    // 对接入口不展示内容，只把 task_id 转到独立审核页。
     path: "/integration/review",
     element: <IntegrationReviewPage />
   },

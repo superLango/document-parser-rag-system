@@ -48,8 +48,7 @@ npm run test:e2e       # 需要 Compose 栈与 Chromium
 | `/dictionary` | 词表：Profile 切换、类别 / 项目 / 方法词表、类别字段配置 |
 | `/requirements` | 特殊要求：取证段 / 计划段 / 公共段 / 跨标准规则编辑与保存 |
 | `/issues` | 问题台账：反馈与异常文档 |
-| `/integration/task/:taskId` | 一站式入口：只转发 task_id，不渲染内容 |
-| `/integration/review/:taskId` | 一站式审核页：兼容 task_id / document_id / run_id 传参 |
+| `/integration/task/:taskId` | 一站式解析：LIMS 对接任务只读视图 |
 
 ## 数据流
 

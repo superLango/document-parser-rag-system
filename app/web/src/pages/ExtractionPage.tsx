@@ -1,20 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import {
-  Ban,
-  Download,
-  FileText,
-  MessageSquarePlus,
-  RefreshCcw,
-  RotateCcw,
-  ShieldCheck
-} from "lucide-react";
+import { FileText, MessageSquarePlus, RefreshCcw } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 
 import { ApiError } from "../api/client";
 import { documentsApi } from "../api/documents";
 import { runsApi } from "../api/runs";
-import type { OcrPayload, RecordItem, SandboxResult } from "../api/types";
+import type { RecordItem, SandboxResult } from "../api/types";
 import { pickDefaultProfile, v2Api } from "../api/v2";
 import { CrossStandardPanel } from "../components/cross-standard/CrossStandardPanel";
 import { FeedbackPanel } from "../components/feedback/FeedbackPanel";
@@ -22,27 +14,13 @@ import { FeedbackDialog } from "../components/feedback/FeedbackDialog";
 import { ResultJson } from "../components/result/ResultJson";
 import { ResultTable } from "../components/result/ResultTable";
 import { V2ResultView } from "../components/result/V2Result";
+import { OcrPanel } from "../components/ocr/OcrPanel";
 import { RunTimelineView } from "../components/timeline/RunTimeline";
-import {
-  Badge,
-  Button,
-  Card,
-  CardContent,
-  CardHeader,
-  EmptyState,
-  PageHeader,
-  Skeleton
-} from "../components/ui/primitives";
-import { Select } from "../components/ui/form";
+import { Button, Card, EmptyState, PageHeader, Skeleton } from "../components/ui/primitives";
 import { Tabs, type TabItem } from "../components/ui/tabs";
 import { useToast } from "../components/ui/toast";
-import { RUN_TERMINAL, runStatusMeta } from "../lib/status";
-import { formatBytes, formatDateTime, formatPercent } from "../lib/utils";
-import {
-  buildResultCsv,
-  downloadBlob,
-  resultCsvFilename
-} from "../lib/resultExport";
+import { RUN_TERMINAL } from "../lib/status";
+import { formatBytes, formatDateTime } from "../lib/utils";
 
 type ExtractionPageProps = {
   /** 一站式解析页从对接任务解析出 document_id 后复用同一套解析详情。 */
@@ -68,7 +46,6 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
     description: string;
   } | null>(null);
   const [manualFeedbackOpen, setManualFeedbackOpen] = useState(false);
-  const [exporting, setExporting] = useState(false);
 
   const documentQuery = useQuery({
     queryKey: ["document", documentId],
@@ -96,13 +73,6 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
   });
 
   const runs = useMemo(() => runsQuery.data ?? [], [runsQuery.data]);
-  const runVersions = useMemo(() => {
-    const ascending = [...runs].sort(
-      (left, right) =>
-        new Date(left.created_at).getTime() - new Date(right.created_at).getTime()
-    );
-    return new Map(ascending.map((run, index) => [run.id, index + 1]));
-  }, [runs]);
 
   useEffect(() => {
     if (runs.length === 0) return;
@@ -138,17 +108,13 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
     retry: false
   });
 
-  const tabs = useMemo<TabItem[]>(() => {
-    const items: TabItem[] = [{ id: "v2", label: "V2结果" }];
-    if (!v2Query.data) items.push({ id: "result", label: "结果" });
-    items.push(
-      { id: "cross", label: "跨标准" },
-      { id: "feedback", label: "反馈" },
-      { id: "timeline", label: "时间线" },
-      { id: "ocr", label: "OCR" }
-    );
-    return items;
-  }, [v2Query.data]);
+  const tabs = useMemo<TabItem[]>(() => [
+    { id: "v2", label: "抽取结果" },
+    { id: "cross", label: "跨标准" },
+    { id: "ocr", label: "OCR" },
+    { id: "timeline", label: "时间线" },
+    { id: "feedback", label: "反馈" }
+  ], []);
 
   // GET v2-result 成功时默认切到 V2 结果页签（只自动切换一次，不覆盖用户手动选择）。
   const v2AutoSelected = useRef(false);
@@ -218,29 +184,6 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
     onError: (error: Error) => push("error", "发起解析失败", error.message)
   });
 
-  const cancelMutation = useMutation({
-    mutationFn: () => runsApi.cancel(runId),
-    onSuccess: () => {
-      push("info", "已请求取消");
-      void queryClient.invalidateQueries({ queryKey: ["runs", documentId] });
-    },
-    onError: (error: Error) => push("error", "取消失败", error.message)
-  });
-
-  const approveMutation = useMutation({
-    mutationFn: () => runsApi.approve(runId),
-    onSuccess: () => {
-      push("success", "已确认结果");
-      void queryClient.invalidateQueries({ queryKey: ["runs", documentId] });
-    },
-    onError: (error: Error) => push("error", "确认失败", error.message)
-  });
-
-  function selectRun(value: string) {
-    setSelectedRunId(value);
-    setSearchParams({ run: value }, { replace: true });
-  }
-
   function feedbackFor(record: RecordItem, measure: string) {
     setFeedbackSeed({
       measure,
@@ -249,32 +192,10 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
     setTab("feedback");
   }
 
-  async function exportResult(currentRecords: RecordItem[]) {
-    if (!currentRecords.length) {
-      push("error", "暂无可导出的结构化结果");
-      return;
-    }
-    const filename = documentQuery.data?.filename || "解析结果";
-    setExporting(true);
-    try {
-      const csv = buildResultCsv(
-        currentRecords,
-        filename,
-        ocrQuery.data?.markdown ?? ""
-      );
-      const target = resultCsvFilename(filename);
-      downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), target);
-      push("success", "导出完成", target);
-    } finally {
-      setExporting(false);
-    }
-  }
-
   const result = resultQuery.data?.result ?? null;
   const records = recordsQuery.data?.records ?? [];
   // V2 运行没有配方绑定；旧版结果也不再向反馈模块暴露配方相关字段。
   const recipeId = "";
-  const statusMeta = selectedRun ? runStatusMeta(selectedRun.status) : null;
 
   return (
     <div className="animate-fade-up">
@@ -288,86 +209,7 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
               )}`
             : undefined
         }
-        actions={
-          <>
-            <Select
-              value={selectedRunId}
-              onChange={(event) => selectRun(event.target.value)}
-              className="w-56"
-              aria-label="选择运行"
-            >
-              {runs.length === 0 ? <option value="">暂无运行</option> : null}
-              {runs.map((run) => (
-                <option key={run.id} value={run.id}>
-                  v{runVersions.get(run.id) ?? "?"} · {formatDateTime(run.created_at)}
-                </option>
-              ))}
-            </Select>
-            <Button
-              variant="secondary"
-              icon={<Download className="h-4 w-4" />}
-              loading={exporting}
-              disabled={!terminal || records.length === 0}
-              onClick={() => void exportResult(records)}
-            >
-              导出
-            </Button>
-            <Button
-              variant="secondary"
-              icon={<RotateCcw className="h-4 w-4" />}
-              loading={runMutation.isPending}
-              onClick={() => runMutation.mutate()}
-            >
-              重新解析
-            </Button>
-            {selectedRun?.status === "HUMAN_REVIEW" ? (
-              <Button
-                icon={<ShieldCheck className="h-4 w-4" />}
-                loading={approveMutation.isPending}
-                onClick={() => approveMutation.mutate()}
-              >
-                确认结果
-              </Button>
-            ) : null}
-            {selectedRun && !terminal ? (
-              <Button
-                variant="secondary"
-                icon={<Ban className="h-4 w-4" />}
-                loading={cancelMutation.isPending}
-                onClick={() => cancelMutation.mutate()}
-              >
-                取消
-              </Button>
-            ) : null}
-          </>
-        }
       />
-
-      {selectedRun ? (
-        <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
-          {statusMeta ? (
-            <Badge tone={statusMeta.tone} dot>
-              {statusMeta.label}
-            </Badge>
-          ) : null}
-          <span>v{runVersions.get(selectedRun.id) ?? "?"}</span>
-          <span>阶段 {selectedRun.stage}</span>
-          {selectedRun.started_at && selectedRun.finished_at ? (
-            <span>
-              耗时{" "}
-              {(
-                (new Date(selectedRun.finished_at).getTime() -
-                  new Date(selectedRun.started_at).getTime()) /
-                1000
-              ).toFixed(1)}{" "}
-              s
-            </span>
-          ) : null}
-          {selectedRun.error_code ? (
-            <Badge tone="danger">{selectedRun.error_code}</Badge>
-          ) : null}
-        </div>
-      ) : null}
 
       <Tabs items={tabs} active={tab} onChange={setTab} className="mb-4" />
 
@@ -424,6 +266,7 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
             result={v2Query.data}
             filename={documentQuery.data?.filename ?? ""}
             quality={v2Query.data.quality ?? qualityQuery.data}
+            documentId={documentId}
           />
         ) : null
       ) : null}
@@ -491,7 +334,11 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
             />
           </Card>
         ) : (
-          <OcrTab payload={ocrQuery.data} />
+          <OcrPanel
+            payload={ocrQuery.data}
+            documentId={documentId}
+            filename={documentQuery.data?.filename ?? "标准原文"}
+          />
         )
       ) : null}
 
@@ -647,34 +494,6 @@ function ResultTab({
             <ResultJson value={{ result, records }} />
           </div>
         )}
-      </Card>
-    </div>
-  );
-}
-
-function OcrTab({ payload }: { payload: OcrPayload }) {
-  const pages = payload.pages ?? [];
-  const warnings = payload.warnings ?? [];
-  return (
-    <div className="space-y-4">
-      <Card>
-        <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 text-xs text-muted-foreground">
-          <Badge tone="info">{payload.backend || "OCR"}</Badge>
-          <span>{pages.length} 页</span>
-          <span>质量 {formatPercent(payload.quality)}</span>
-          {warnings.length ? (
-            <Badge tone="warning">{warnings.length} 条警告</Badge>
-          ) : null}
-        </CardContent>
-      </Card>
-      <Card className="overflow-hidden">
-        <CardHeader
-          title="OCR Markdown"
-          description="页级识别文本，可用于核对原文与表格结构"
-        />
-        <pre className="max-h-[640px] overflow-auto whitespace-pre-wrap px-5 py-4 font-mono text-[12px] leading-relaxed text-foreground">
-          {payload.markdown || "（无 OCR 文本）"}
-        </pre>
       </Card>
     </div>
   );
