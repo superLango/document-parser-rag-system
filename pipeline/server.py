@@ -40,10 +40,7 @@ PY = os.environ.get("PIPELINE_PYTHON", "python3")
 MINERU = os.environ.get("PIPELINE_MINERU", os.path.expanduser("~/mineru4/venv/bin/mineru"))
 STEPS = os.path.join(BASE, "pipeline", "steps")
 OCR_CACHE = os.environ.get("PIPELINE_OCR_CACHE", os.path.join(BASE, "pipeline", "ocr_cache"))
-ROUTE_B_MODE = os.environ.get("PIPELINE_ROUTE_B", "0") == "1"
 ROUTE_B_DIR = os.environ.get("PIPELINE_ROUTE_B_DIR", os.path.join(BASE, "route_b"))
-ROUTE_C_MODE = os.environ.get("PIPELINE_ROUTE_C", "0") == "1"
-ROUTE_C_DIR = os.environ.get("PIPELINE_ROUTE_C_DIR", os.path.join(os.path.expanduser("~"), "route_c"))
 
 STAGES = ["S1_parse", "S2_index", "S3_category", "S4_evidence",
           "S5_pack", "S5_plan", "S6_execute", "S7_aggregate"]
@@ -339,51 +336,34 @@ def run_pipeline(tid, pdf_path, doc_id):
         set_stage(tid, "S5_pack", "done", 0)
         set_stage(tid, "S5_plan", "running")
         t0 = time.time()
-        if ROUTE_C_MODE or ROUTE_B_MODE:
-            with open(cat_path, encoding="utf-8") as f:
-                cats = json.load(f).get("categories") or []
-            os.makedirs(plans_dir, exist_ok=True)
-            run_root = os.path.join(d, "s5", "_runs")
-            os.makedirs(run_root, exist_ok=True)
+        with open(cat_path, encoding="utf-8") as f:
+            cats = json.load(f).get("categories") or []
+        os.makedirs(plans_dir, exist_ok=True)
+        run_root = os.path.join(d, "s5", "_runs")
+        os.makedirs(run_root, exist_ok=True)
 
-            def _plan_one(cat):
-                cname = str(cat)
-                safe = re.sub(r'[\\/:*?"<>|\s]+', "_", cname)
-                run_dir = os.path.join(run_root, safe)
-                os.makedirs(run_dir, exist_ok=True)
-                if ROUTE_C_MODE:
-                    argv = [PY, os.path.join(ROUTE_C_DIR, "route_c_pipeline.py"),
-                            "--task", tid, "--category", cname,
-                            "--out", run_dir, "--plans-only", "--workers", "1",
-                            "--audit", os.path.join(run_dir, "route_c_audit.json")]
-                    log_key = "S5_plan_C_" + safe
-                else:
-                    argv = [PY, os.path.join(ROUTE_B_DIR, "route_b_pipeline.py"),
-                            "--task", tid, "--category", cname,
-                            "--out", run_dir, "--plans-only", "--workers", "1"]
-                    log_key = "S5_plan_" + safe
-                _run_cmd(tid, log_key, argv, timeout=1800)
-                src = os.path.join(run_dir, "plans", safe, "plan.json")
-                if not os.path.exists(src):
-                    raise StageError("S5_plan", "缺少类别计划: %s" % cname)
-                dst_dir = os.path.join(plans_dir, cname)
-                os.makedirs(dst_dir, exist_ok=True)
-                shutil.copyfile(src, os.path.join(dst_dir, "plan.json"))
-                return cname
+        def _plan_one(cat):
+            cname = str(cat)
+            safe = re.sub(r'[\\/:*?"<>|\s]+', "_", cname)
+            run_dir = os.path.join(run_root, safe)
+            os.makedirs(run_dir, exist_ok=True)
+            argv = [PY, os.path.join(ROUTE_B_DIR, "route_b_pipeline.py"),
+                    "--task", tid, "--category", cname,
+                    "--out", run_dir, "--plans-only", "--workers", "1"]
+            _run_cmd(tid, "S5_plan_" + safe, argv, timeout=1800)
+            src = os.path.join(run_dir, "plans", safe, "plan.json")
+            if not os.path.exists(src):
+                raise StageError("S5_plan", "缺少类别计划: %s" % cname)
+            dst_dir = os.path.join(plans_dir, cname)
+            os.makedirs(dst_dir, exist_ok=True)
+            shutil.copyfile(src, os.path.join(dst_dir, "plan.json"))
+            return cname
 
-            with ThreadPoolExecutor(max_workers=6) as ex:
-                futures = [ex.submit(_plan_one, c) for c in cats]
-                for fut in as_completed(futures):
-                    fut.result()
-            set_stage(tid, "S5_plan", "done", time.time() - t0)
-        else:
-            el = _run_cmd(tid, "S5_plan",
-                          [PY, os.path.join(STEPS, "s5_plan_concurrent.py"),
-                           "--package", ev_path, "--chunks", chunks_path,
-                           "--out", plans_dir, "--prompt-file", s5_prompt,
-                           "--workers", "6",
-                           "--special-config", os.path.join(BASE, "fanout", "s5_category_special.json")], timeout=3600)
-            set_stage(tid, "S5_plan", "done", el)
+        with ThreadPoolExecutor(max_workers=6) as ex:
+            futures = [ex.submit(_plan_one, c) for c in cats]
+            for fut in as_completed(futures):
+                fut.result()
+        set_stage(tid, "S5_plan", "done", time.time() - t0)
         # S6 仍使用正式执行器
         set_stage(tid, "S6_execute", "running")
         el = _run_cmd(tid, "S6_execute",
