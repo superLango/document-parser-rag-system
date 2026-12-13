@@ -374,3 +374,49 @@ async def get_quality(run_id: str) -> dict[str, Any]:
             for c in projected["categories"]
         ],
     }
+
+
+class V30VocabIn(BaseModel):
+    type: str = "item"
+    entries: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class V30RequirementIn(BaseModel):
+    stage: str = "plan"
+    category: str = ""
+    value: dict[str, Any] = Field(default_factory=dict)
+
+
+@router.get("/v30/vocab")
+async def v30_vocab(
+    type: str = Query(default="category"),
+    q: str = Query(default=""),
+    limit: int = Query(default=2000, ge=1, le=5000),
+) -> dict[str, Any]:
+    from .v30_config import get_vocab as v30_get
+
+    data = v30_get(type, q, limit)
+    return {"entries": data["items"], "total": data["total"]}
+
+
+@router.put("/v30/vocab")
+async def v30_put_vocab(payload: V30VocabIn) -> dict[str, Any]:
+    from .v30_config import put_vocab as v30_put
+
+    return v30_put(payload.type, payload.entries)
+
+
+@router.get("/v30/requirements")
+async def v30_requirements(
+    stage: str = Query(default="plan"), category: str = Query(default="")
+) -> dict[str, Any]:
+    from .v30_config import get_requirements as v30_get
+
+    return v30_get(stage, category)
+
+
+@router.put("/v30/requirements")
+async def v30_put_requirements(payload: V30RequirementIn) -> dict[str, Any]:
+    from .v30_config import put_requirements as v30_put
+
+    return v30_put(payload.stage, payload.category, payload.value)

@@ -169,6 +169,12 @@ export default function ExtractionPage({ documentIdOverride, runIdOverride }: Ex
     };
   }, [runId, terminal, documentId, queryClient]);
 
+  useEffect(() => {
+    if (!runId || !terminal) return;
+    void queryClient.invalidateQueries({ queryKey: ["timeline", runId] });
+    void queryClient.invalidateQueries({ queryKey: ["ocr", runId] });
+  }, [runId, terminal, queryClient]);
+
   const runMutation = useMutation({
     mutationFn: () =>
       documentsApi.createRun(documentId, {

@@ -1,0 +1,146 @@
+{
+  "热处理制度": {
+    "cues": ["热处理制度", "热处理工艺", "性能热处理", "焊后热处理", "敏化处理", "淬火", "回火", "正火", "退火", "固溶+时效", "交货状态", "供应状态", "traitement thermique", "heat treatment", "quenched and tempered", "normalized"],
+    "excludes": []
+  },
+  "探伤": {
+    "cues": ["探伤", "无损检测", "无损探伤", "UT", "MT", "PT", "RT", "超声波检验", "超声检测", "磁粉检验", "渗透检验", "射线检验", "荧光检验", "NDT", "ultrasonic", "magnetic particle", "penetrant", "radiographic"],
+    "excludes": ["仅人员资格要求、无检测要求"]
+  },
+  "低温冲击": {
+    "cues": ["低温冲击", "0℃冲击", "-20℃冲击", "-40℃冲击", "-46℃冲击", "KV2(0℃)", "低温夏比", "low temperature impact", "impact at -", "impact at 0"],
+    "excludes": ["室温（23±5℃）冲击 → 夏比冲击"]
+  },
+  "夏比冲击": {
+    "cues": ["夏比冲击", "冲击试验", "室温冲击", "KV2", "KU2", "冲击吸收能量", "冲击功", "Charpy", "impact energy", "impact test", "impact"],
+    "excludes": ["试验温度 ≤0℃ → 低温冲击"]
+  },
+  "室温拉伸": {
+    "cues": ["室温拉伸", "拉伸试验", "拉伸性能", "拉力试验", "抗拉强度", "屈服强度", "断后伸长率", "tensile", "Rm", "Rp0.2", "yield strength", "elongation"],
+    "excludes": ["高温/低温拉伸 → 对应类别"]
+  },
+  "高温拉伸": {
+    "cues": ["高温拉伸", "高温力学性能", "高温抗拉", "elevated temperature", "high temperature tensile", "high-temperature"],
+    "excludes": []
+  },
+  "低温拉伸": {
+    "cues": ["低温拉伸", "低温力学性能", "low temperature tensile"],
+    "excludes": []
+  },
+  "剪切强度": {
+    "cues": ["剪切强度", "剪切试验", "shear strength", "shear test", "shear"],
+    "excludes": []
+  },
+  "弯曲": {
+    "cues": ["弯曲试验", "弯曲", "bend test", "bending"],
+    "excludes": []
+  },
+  "布氏硬度": {
+    "cues": ["布氏硬度", "HBW", "HB", "Brinell"],
+    "excludes": ["洛氏/维氏 → 对应类别"]
+  },
+  "洛氏硬度": {
+    "cues": ["洛氏硬度", "HRC", "Rockwell"],
+    "excludes": ["布氏/维氏 → 对应类别"]
+  },
+  "维氏硬度": {
+    "cues": ["维氏硬度", "HV", "Vickers"],
+    "excludes": ["布氏/洛氏 → 对应类别"]
+  },
+  "晶粒度": {
+    "cues": ["晶粒度", "晶粒尺寸", "grain size", "ASTM E112"],
+    "excludes": []
+  },
+  "低倍": {
+    "cues": ["低倍", "低倍组织", "宏观组织", "macrostructure", "macro"],
+    "excludes": []
+  },
+  "高倍组织": {
+    "cues": ["高倍组织", "高倍", "100×", "500×", "组织评级", "带状组织", "microstructure rating"],
+    "excludes": ["显微组织描述 → 显微组织"]
+  },
+  "显微组织": {
+    "cues": ["显微组织", "微观组织", "组织形貌", "α相", "β晶界", "显微照片", "microstructure", "metallographic", "metallography"],
+    "excludes": ["高倍评级 → 高倍组织", "晶粒度 → 晶粒度"]
+  },
+  "非金属夹杂": {
+    "cues": ["非金属夹杂", "非金属夹杂物", "夹杂物", "A法", "B法", "D法", "inclusion"],
+    "excludes": ["纯洁度/纯净度 → 纯结度"]
+  },
+  "纯结度": {
+    "cues": ["纯洁度", "纯净度", "纯度", "purity", "cleanliness"],
+    "excludes": ["非金属夹杂物级别 → 非金属夹杂"]
+  },
+  "组合持久": {
+    "cues": ["组合持久", "持久+蠕变", "组合试验", "光滑缺口组合", "combined", "stress rupture", "持久蠕变"],
+    "excludes": ["单一光滑持久 → 高温光滑持久"]
+  },
+  "高温光滑持久": {
+    "cues": ["高温持久", "光滑持久", "持久强度", "持久断裂时间", "持久试验", "持久", "stress rupture"],
+    "excludes": ["缺口持久 → 缺口持久", "组合持久 → 组合持久"]
+  },
+  "缺口持久": {
+    "cues": ["缺口持久", "缺口试样持久", "缺口持久强度", "notched stress rupture", "缺口"],
+    "excludes": ["光滑试样 → 高温光滑持久"]
+  },
+  "蠕变": {
+    "cues": ["蠕变", "creep"],
+    "excludes": []
+  },
+  "断裂韧性": {
+    "cues": ["断裂韧性", "断裂韧度", "K1C", "fracture toughness"],
+    "excludes": []
+  },
+  "室温缺口拉伸": {
+    "cues": ["缺口拉伸", "缺口抗拉强度", "缺口强度比", "Kt", "σbH", "notched tensile", "缺口"],
+    "excludes": ["缺口持久 → 缺口持久"]
+  },
+  "旋转弯曲疲劳": {
+    "cues": ["旋转弯曲", "旋转弯曲疲劳", "疲劳试验", "循环次数", "rotating bending", "fatigue"],
+    "excludes": []
+  },
+  "高周疲劳": {
+    "cues": ["高周疲劳", "high cycle fatigue"],
+    "excludes": []
+  },
+  "低周疲劳": {
+    "cues": ["低周疲劳", "low cycle fatigue"],
+    "excludes": []
+  },
+  "晶间腐蚀": {
+    "cues": ["晶间腐蚀", "intergranular corrosion"],
+    "excludes": []
+  },
+  "脱碳层": {
+    "cues": ["脱碳层", "脱碳", "decarburization"],
+    "excludes": []
+  },
+  "相变点": {
+    "cues": ["相变点", "相变温度", "β转变温度", "transformation temperature", "相变"],
+    "excludes": []
+  },
+  "气体分析": {
+    "cues": ["气体分析", "氧氮氢", "O/N/H", "ppm", "氢含量", "氮含量", "gas analysis", "oxygen nitrogen hydrogen", "气体"],
+    "excludes": ["化学成分 → 化学成分"]
+  },
+  "化学成分": {
+    "cues": ["化学成分", "化学成份", "化学分析", "元素含量", "chemical composition", "composition", "chemistry", "product analysis"],
+    "excludes": []
+  },
+  "铁素体": {
+    "cues": ["铁素体", "δ-铁素体", "α铁素体", "ferrite"],
+    "excludes": []
+  },
+  "碳化物": {
+    "cues": ["碳化物", "碳化物级别", "NbC", "M23C6", "carbide"],
+    "excludes": ["碳化物和Ni3Nb相 → 碳化物和Ni3Nb相"]
+  },
+  "紧固件": {
+    "cues": ["紧固件", "螺栓", "螺钉", "螺母", "垫片", "保证载荷", "楔负载", "fastener", "bolt", "screw"],
+    "excludes": []
+  },
+  "表面腐蚀": {
+    "cues": ["表面腐蚀", "surface corrosion"],
+    "excludes": []
+  }
+}

@@ -287,7 +287,8 @@ async def _execute_v2_run(run_id: str, profile_id: str) -> None:
                     "recipe_id": "v2", "recipe_version": "v2",
                     "profile": str((snapshot.get("profile") or {}).get("name") or ""),
                     "grade": rec.get("材料牌号") or rec.get("grade") or "",
-                    "conditions": {}, "properties": rec,
+                    "conditions": {k: rec.get(k) for k in ("工序名称", "工艺名称", "项目大类") if rec.get(k)},
+                    "properties": rec,
                 })
         records_payload = {"schema_version": "records.v1", "records": flat_records}
         records_bytes = json.dumps(records_payload, ensure_ascii=False).encode("utf-8")

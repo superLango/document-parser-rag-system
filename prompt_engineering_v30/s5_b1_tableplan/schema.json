@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "s5_b1_tableplan",
+  "type": "object",
+  "required": ["contract_version", "category", "header_map", "tables", "gaps", "checks"],
+  "properties": {
+    "contract_version": {"const": "b1_extended_tableplan_v1"},
+    "category": {"type": "string", "minLength": 1},
+    "header_map": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["col", "label", "role"],
+        "properties": {
+          "col": {"type": "integer"},
+          "label": {"type": "string"},
+          "role": {"type": "string"},
+          "operator": {"type": "string"},
+          "unit": {"type": "string"},
+          "condition": {"type": "string"}
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "required": ["operators_filled", "temperature_mapped", "conditions_filled",
+                   "columns_filtered", "heat_fields_filled"],
+      "properties": {
+        "operators_filled": {"type": "boolean"},
+        "temperature_mapped": {"type": "boolean"},
+        "conditions_filled": {"type": "boolean"},
+        "columns_filtered": {"type": "boolean"},
+        "heat_fields_filled": {"type": "boolean"}
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["table_id", "table_type", "content_type", "table_use", "table_role",
+                     "use", "orientation", "blocks", "unresolved"],
+        "properties": {
+          "table_id": {"type": "string", "pattern": "^TBL_[0-9]{5}$"},
+          "table_type": {"type": "string"},
+          "content_type": {"type": "string"},
+          "table_use": {"type": "string"},
+          "table_role": {"type": "string"},
+          "use": {"type": "string"},
+          "orientation": {"enum": ["wide", "matrix", "long"]},
+          "schema": {"type": "string"},
+          "fields": {"type": "array", "items": {"type": "string"}},
+          "heat_treatment": {"type": "object"},
+          "unresolved": {"type": "array"},
+          "blocks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["header_rows", "data_rows", "row_axis", "record_columns",
+                           "columns", "item_groups", "column_attrs", "condition_columns",
+                           "row_keys", "row_filter", "unresolved", "footnote_rows",
+                           "value_mode", "item_name_map"],
+              "properties": {
+                "header_rows": {"type": "array", "items": {"type": "integer"}},
+                "data_rows": {
+                  "type": "object",
+                  "required": ["from", "to"],
+                  "properties": {"from": {"type": "integer"}, "to": {"type": "integer"}}
+                },
+                "row_axis": {
+                  "type": "object",
+                  "properties": {"role": {"type": "string"}, "col": {"type": "integer"},
+                                 "field": {"type": "string"}}
+                },
+                "record_columns": {"type": "array", "items": {"type": "integer"}},
+                "columns": {"type": "array", "items": {"type": "object",
+                    "required": ["col", "name"],
+                    "properties": {
+                        "col": {"type": "integer"},
+                        "name": {"type": "string", "pattern": "^[^≤≥±<>]*$"},
+                        "role": {"type": "string"},
+                        "unit": {"type": "string"},
+                        "value_operator": {"type": "string"},
+                        "field": {"type": "string"}
+                    }}},
+                "item_groups": {"type": "array", "items": {"type": "object"}},
+                "column_attrs": {"type": "array", "items": {"type": "object"}},
+                "row_keys": {"type": "array"},
+                "row_filter": {},
+                "condition_columns": {"type": "array", "items": {"type": "object"}},
+                "unresolved": {"type": "array"},
+                "footnote_rows": {"type": "array"},
+                "value_mode": {"type": "string"},
+                "item_name_map": {"type": "object"},
+                "range_pairs": {"type": "array", "items": {"type": "object"}},
+                "row_value_operators": {"type": "array", "items": {"type": "object"}},
+                "cell_value_regex": {"type": "string"},
+                "cell_value_replacements": {"type": "array"}
+              }
+            }
+          }
+        }
+      }
+    },
+    "gaps": {"type": "array"}
+  }
+}

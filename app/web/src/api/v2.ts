@@ -179,11 +179,11 @@ export const v2Api = {
   getProfile: (profileId: string) =>
     apiRequest<ExtractionProfile>(profilePath(profileId)),
   vocab: <T extends VocabEntry = VocabEntry>(
-    profileId: string,
+    _profileId: string,
     params: { type: VocabType; q?: string; limit?: number }
   ) =>
     apiRequest<VocabPayload<T>>(
-      `${profilePath(profileId)}/vocab${toQuery({
+      `/v30/vocab${toQuery({
         type: params.type,
         q: params.q,
         limit: params.limit
@@ -194,12 +194,12 @@ export const v2Api = {
       `${profilePath(profileId)}/requirements${toQuery({ type })}`
     ),
   saveVocab: (
-    profileId: string,
+    _profileId: string,
     type: VocabType,
     entries: Array<Record<string, unknown>>
   ) =>
     apiRequest<{ updated: number; type: string; digest?: string }>(
-      `${profilePath(profileId)}/vocab`,
+      `/v30/vocab`,
       {
         method: "PUT",
         headers: { "Content-Type": "application/json" },

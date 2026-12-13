@@ -11,8 +11,33 @@ import { STAGE_LABELS, runStatusMeta } from "../../lib/status";
 import { formatBytes, formatDateTime, formatDuration } from "../../lib/utils";
 
 const STAGE_ORDER = ["ocr", "routing", "sandbox", "cross_standard", "review"];
+const V30_STAGE_ORDER = [
+  "S1_MINERU",
+  "S2_INDEX",
+  "S3_CATEGORY",
+  "S4_EVIDENCE",
+  "S5_PACK",
+  "S5_PLAN",
+  "S5_B2",
+  "S6_EXECUTE",
+  "S7_AGGREGATE"
+];
+const V30_STAGE_LABELS: Record<string, string> = {
+  S1_MINERU: "OCR 解析",
+  S2_INDEX: "结构索引",
+  S3_CATEGORY: "类别识别",
+  S4_EVIDENCE: "证据选择",
+  S5_PACK: "表包",
+  S5_PLAN: "表计划",
+  S5_B2: "条款补充",
+  S6_EXECUTE: "记录执行",
+  S7_AGGREGATE: "结果汇总"
+};
+const stageLabel = (name: string) =>
+  V30_STAGE_LABELS[name] ?? STAGE_LABELS[name] ?? name;
 const STAGE_STATUS: Record<string, { label: string; tone: "success" | "danger" | "info" | "neutral" }> = {
   completed: { label: "完成", tone: "success" },
+  done: { label: "完成", tone: "success" },
   failed: { label: "失败", tone: "danger" },
   started: { label: "进行中", tone: "info" },
   running: { label: "进行中", tone: "info" },
@@ -94,7 +119,7 @@ export function RunTimelineView({ timeline }: { timeline: RunTimeline }) {
                 <div className="flex flex-wrap items-center gap-3">
                   <StageIcon status={stage.status} />
                   <span className="w-24 text-sm font-medium">
-                    {STAGE_LABELS[stage.stage] ?? stage.stage}
+                    {stageLabel(stage.stage)}
                   </span>
                   <Badge tone={status.tone}>{status.label}</Badge>
                   {stage.reused ? (
@@ -143,7 +168,7 @@ export function RunTimelineView({ timeline }: { timeline: RunTimeline }) {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="font-mono text-xs font-medium">{event.type}</span>
                   <Badge tone="neutral">
-                    {STAGE_LABELS[event.stage] ?? event.stage}
+                    {stageLabel(event.stage)}
                   </Badge>
                   <span className="text-[11px] text-muted-foreground">
                     {formatDateTime(event.occurred_at)}
@@ -174,8 +199,10 @@ type DisplayStage = RunStage & { reused?: boolean; note?: string };
 function buildStages(timeline: RunTimeline): DisplayStage[] {
   const byStage = new Map(timeline.stages.map((stage) => [stage.stage, stage]));
   const reused = timeline.events.find((event) => event.type === "run.ocr.reused");
+  const hasV30 = timeline.stages.some((stage) => /^S\d_/.test(stage.stage));
+  const order = hasV30 ? V30_STAGE_ORDER : STAGE_ORDER;
   const rows: DisplayStage[] = [];
-  for (const name of STAGE_ORDER) {
+  for (const name of order) {
     const stage = byStage.get(name);
     if (stage) {
       rows.push(stage);

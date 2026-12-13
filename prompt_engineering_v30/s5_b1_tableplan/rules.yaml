@@ -1,0 +1,76 @@
+# S5-B1 规则注册表（规则包 → schema → few-shot → validator）
+# 每条规则一个 ID；改规则只改这里 + 对应 prompt 段，不新增模型调用。
+
+version: v1
+rules:
+  - id: B1-OP-01
+    name: 表头操作符传播
+    trigger: 表头行/列出现 operator_words（不小于/不大于/≤/≥/最大/最小）
+    apply: columns[].value_operator 或 row_value_operators；单元格无操作符时继承
+    schema: value_operator 允许在 columns / row_value_operators
+    fewshot: operator-header
+    validator: MISSING_OPERATOR
+
+  - id: B1-TEMP-01
+    name: 温度列映射
+    trigger: 表头含 temperature_words（试样温度/试验温度/温度(°C)）
+    apply: column_attrs.temperature；数据行值写入记录 试验温度
+    schema: column_attrs.temperature
+    fewshot: temperature-column
+    validator: TEMPERATURE_UNMAPPED
+
+  - id: B1-SPLIT-01
+    name: 条件行拆类别
+    trigger: 同表按“试样温度/条件”行区分室温/高温/持久/蠕变
+    apply: 每个条件行拆到对应类别 table plan
+    schema: 每类别独立 table plan
+    fewshot: category-split
+    validator: CATEGORY_ROW_MISMATCH
+
+  - id: B1-ITEM-01
+    name: 项目就近归类别
+    trigger: 列名/表注含“缺口/缺强比/冲击/硬度/断裂韧性”
+    apply: item_groups 映射到正确类别（缺强比→缺口拉伸）
+    schema: item_groups
+    fewshot: item-routing
+    validator: ITEM_CATEGORY_MISMATCH
+
+  - id: B1-COND-01
+    name: 暴露/工艺条件列
+    trigger: 表头含“热暴露条件/温度/时间/冷却/应力/σ”
+    apply: condition_columns 或 column_attrs（温度/应力/时间/冷却）
+    schema: condition_columns required
+    fewshot: exposure-condition
+    validator: MISSING_CONDITION
+
+  - id: B1-HEAT-01
+    name: 热处理 12 字段
+    trigger: 类别=热处理制度，或条款/表含固溶/时效/淬火/回火/保温/冷却
+    apply: schema=heat_treatment_v1 + fields + heat_treatment.field_bindings
+    schema: heat_treatment_v1 required
+    fewshot: heat-12-field
+    validator: HEAT_FIELD_MISSING
+
+  - id: B1-UNIT-01
+    name: 单位取列头
+    trigger: 列头含 HBW/HRC/HV/J/%/MPa/°C
+    apply: columns[].unit
+    schema: unit 字段
+    fewshot: unit-from-header
+    validator: UNIT_MISSING
+
+  - id: B2-METHOD-01
+    name: 方法就近匹配
+    trigger: A_KU / KIC / 硬度 / 拉伸 / 冲击
+    apply: 方法必须来自同项目/同列的方法条款（A_KU→GB/T 229，KIC→GB/T 4161）
+    schema: clause_records.试验方法
+    fewshot: method-nearest
+    validator: METHOD_MISMATCH
+
+  - id: B2-CLAUSE-01
+    name: 无表时条款兜底
+    trigger: B1 无表计划（requests 为空）
+    apply: 从 clauses 抽 clause_records（12 字段），方法从 method_clauses 补
+    schema: clause_records 全字段 required
+    fewshot: clause-fallback
+    validator: CATEGORY_EMPTY

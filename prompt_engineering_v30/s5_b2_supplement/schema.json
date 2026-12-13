@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "s5_b2_clause_supplement",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["clause_records", "supplements", "gaps", "heat_records"],
+  "properties": {
+    "clause_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["record_id", "chunk_id", "材料牌号", "项目名称", "标准要求", "单位",
+                     "试验方法", "试验温度", "取样数量", "取样位置", "取样方向",
+                     "取样说明", "尺寸厚度", "试样状态", "quote", "record_type", "confidence"],
+        "properties": {
+          "record_id": {"type": "string", "pattern": "^CL_SEC_[0-9]{5}_[0-9]+$"},
+          "chunk_id": {"type": "string", "pattern": "^SEC_[0-9]{5}$"},
+          "项目名称": {"type": "string", "minLength": 1},
+          "标准要求": {"type": "string", "minLength": 1},
+          "单位": {"type": "string"},
+          "试验方法": {"type": "string"},
+          "试验温度": {"type": "string"},
+          "取样数量": {"type": "string"},
+          "取样位置": {"type": "string"},
+          "取样方向": {"type": "string"},
+          "取样说明": {"type": "string"},
+          "尺寸厚度": {"type": "string"},
+          "试样状态": {"type": "string"},
+          "材料牌号": {"type": "string"},
+          "quote": {"type": "string", "maxLength": 120},
+          "record_type": {"enum": ["requirement", "conditional"]},
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "supplements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["table_id", "fields", "source", "confidence"],
+        "properties": {
+          "table_id": {"type": "string", "pattern": "^TBL_[0-9]{5}$"},
+          "fields": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "材料牌号": {"type": "string"},
+              "试验方法": {"type": "string"},
+              "取样数量": {"type": "string"},
+              "取样位置": {"type": "string"},
+              "取样方向": {"type": "string"},
+              "取样说明": {"type": "string"},
+              "试验温度": {"type": "string"}
+            }
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["chunk_id", "row", "col", "quote"],
+            "properties": {
+              "chunk_id": {"type": "string", "pattern": "^(SEC|TBL)_[0-9]{5}$"},
+              "row": {"type": "integer", "minimum": 0},
+              "col": {"type": "integer", "minimum": 0},
+              "quote": {"type": "string", "maxLength": 120}
+            }
+          },
+          "confidence": {"enum": ["high", "medium", "low"]}
+        }
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["field", "reason"],
+        "properties": {
+          "field": {"type": "string"},
+          "reason": {"type": "string"}
+        }
+      }
+    },
+    "heat_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["工序名称", "工艺名称", "项目大类", "保温温度", "保温时间", "升温速率",
+                     "降温速率", "装炉温度", "出炉温度", "冷却介质", "介质温度", "材料牌号"],
+        "properties": {
+          "工序名称": {"type": "string"},
+          "工艺名称": {"type": "string"},
+          "项目大类": {"type": "string"},
+          "保温温度": {"type": "string"},
+          "保温时间": {"type": "string"},
+          "升温速率": {"type": "string"},
+          "降温速率": {"type": "string"},
+          "装炉温度": {"type": "string"},
+          "出炉温度": {"type": "string"},
+          "冷却介质": {"type": "string"},
+          "介质温度": {"type": "string"},
+          "材料牌号": {"type": "string"}
+        }
+      }
+    }
+  }
+}

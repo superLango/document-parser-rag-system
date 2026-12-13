@@ -1,9 +1,12 @@
 # ruff: noqa: B008
+import json
 import os
 import uuid
 from collections.abc import AsyncIterator
 
+import boto3
 import httpx
+from botocore.client import Config as BotoConfig
 from fastapi import (
     APIRouter,
     Body,
@@ -158,6 +161,54 @@ async def get_result(run_id: str) -> Response:
     return await _request("GET", f"/internal/runs/{run_id}/result")
 
 
+def _load_minio_ocr(run_id: str) -> dict | None:
+    """Load MinerU OCR payload (markdown + layout) stored next to run artifacts."""
+    try:
+        client = boto3.client(
+            "s3",
+            endpoint_url=os.getenv("OBJECT_STORAGE_ENDPOINT", "http://minio:9000"),
+            aws_access_key_id=os.getenv("OBJECT_STORAGE_ACCESS_KEY", "minioadmin"),
+            aws_secret_access_key=os.getenv("OBJECT_STORAGE_SECRET_KEY", "minioadmin"),
+            region_name="us-east-1",
+            config=BotoConfig(s3={"addressing_style": "path"}),
+        )
+        obj = client.get_object(
+            Bucket=os.getenv("OBJECT_STORAGE_BUCKET", "hanson-docs"),
+            Key=f"runs/{run_id}/ocr.json",
+        )
+        data = json.loads(obj["Body"].read().decode("utf-8"))
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+@router.get("/runs/{run_id}/records")
+async def legacy_records(run_id: str) -> dict:
+    # Imported current-route runs have V2 results, not legacy record payloads.
+    return {"schema_version": "v2.import.v1", "records": []}
+
+
+@router.get("/runs/{run_id}/ocr")
+async def legacy_ocr(run_id: str) -> Response:
+    """Serve the MinerU markdown payload imported for current-route runs."""
+    data = _load_minio_ocr(run_id)
+    if data and (data.get("markdown") or data.get("layout")):
+        return JSONResponse(content=data)
+    return await _request("GET", f"/internal/runs/{run_id}/ocr")
+
+
+@router.get("/runs/{run_id}/intelligence")
+async def legacy_intelligence(run_id: str) -> dict:
+    # Imported current-route runs expose V2 results; legacy intelligence is empty.
+    return {"document_intelligence": {"stats": {}}, "inventory": {"items": []},
+            "references": {"references": [], "stats": {}}, "clauses": {"clauses": []}}
+
+
+@router.get("/runs/{run_id}/review")
+async def legacy_review(run_id: str) -> dict:
+    return {"status": "not_available", "stats": {}, "degraded": False}
+
+
 @router.get("/runs/{run_id}/v2-result")
 async def get_v2_result(run_id: str) -> Response:
     return await _request("GET", f"/internal/runs/{run_id}/v2-result")
@@ -248,6 +299,9 @@ async def get_review(run_id: str) -> Response:
 
 @router.get("/runs/{run_id}/ocr")
 async def get_ocr(run_id: str) -> Response:
+    data = _load_minio_ocr(run_id)
+    if data and (data.get("markdown") or data.get("layout")):
+        return JSONResponse(content=data)
     return await _request("GET", f"/internal/runs/{run_id}/ocr")
 
 
@@ -289,7 +343,11 @@ async def reject_run(
 
 @router.get("/documents/{document_id}/snapshot")
 async def get_document_snapshot(document_id: str) -> Response:
-    return await _request("GET", f"/internal/documents/{document_id}/snapshot")
+    resp = await _request("GET", f"/internal/documents/{document_id}/snapshot")
+    if getattr(resp, "status_code", 200) == 404:
+        # Imported current-route runs have no legacy accepted snapshot.
+        return JSONResponse(status_code=200, content={"document_id": document_id, "version": 1, "status": "not_available"})
+    return resp
 
 
 @router.post("/runs/{run_id}/reparse", status_code=202)
@@ -564,6 +622,51 @@ async def integration_session_token(task_id: str) -> Response:
         "GET",
         f"/internal/integration/tasks/{task_id}/session-token",
         headers=_integration_headers(),
+    )
+
+
+class V30VocabBody(BaseModel):
+    type: str = "item"
+    entries: list[dict] = Field(default_factory=list)
+
+
+class V30RequirementBody(BaseModel):
+    stage: str = "plan"
+    category: str = ""
+    value: dict = Field(default_factory=dict)
+
+
+@router.get("/v30/vocab")
+async def v30_vocab(
+    type: str = Query(default="category"),
+    q: str = Query(default=""),
+    limit: int = Query(default=2000, ge=1, le=5000),
+) -> Response:
+    return await _request(
+        "GET", "/internal/v30/vocab", params={"type": type, "q": q, "limit": limit}
+    )
+
+
+@router.put("/v30/vocab")
+async def v30_put_vocab(payload: V30VocabBody) -> Response:
+    return await _request(
+        "PUT", "/internal/v30/vocab", json=payload.model_dump()
+    )
+
+
+@router.get("/v30/requirements")
+async def v30_requirements(
+    stage: str = Query(default="plan"), category: str = Query(default="")
+) -> Response:
+    return await _request(
+        "GET", "/internal/v30/requirements", params={"stage": stage, "category": category}
+    )
+
+
+@router.put("/v30/requirements")
+async def v30_put_requirements(payload: V30RequirementBody) -> Response:
+    return await _request(
+        "PUT", "/internal/v30/requirements", json=payload.model_dump()
     )
 
 

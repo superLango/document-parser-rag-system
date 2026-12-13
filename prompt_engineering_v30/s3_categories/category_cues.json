@@ -1,0 +1,943 @@
+{
+ "低倍": {
+  "aliases": [
+   "低倍组织"
+  ],
+  "cues": [
+   "低倍",
+   "低倍组织",
+   "宏观组织",
+   "macrostructure",
+   "macro"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "室温拉伸": {
+  "aliases": [
+   "常温拉伸"
+  ],
+  "cues": [
+   "室温拉伸",
+   "拉伸试验",
+   "拉伸性能",
+   "拉力试验",
+   "抗拉强度",
+   "屈服强度",
+   "断后伸长率",
+   "tensile",
+   "Rm",
+   "Rp0.2",
+   "yield strength",
+   "elongation"
+  ],
+  "excludes": [
+   "高温/低温拉伸 → 对应类别"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "泊松比": {
+  "aliases": [],
+  "cues": [
+   "泊松比(μ)、泊松比(μ)"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "低温拉伸": {
+  "aliases": [],
+  "cues": [
+   "低温拉伸",
+   "低温力学性能",
+   "low temperature tensile",
+   "低温还原粉化率、上屈服强度(ReH)、上屈服强度(UYS)",
+   "MPa、Mpa、%"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "高温拉伸": {
+  "aliases": [],
+  "cues": [
+   "高温拉伸",
+   "高温力学性能",
+   "高温抗拉",
+   "elevated temperature",
+   "high temperature tensile",
+   "high-temperature"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "弯曲": {
+  "aliases": [],
+  "cues": [
+   "弯曲试验",
+   "弯曲",
+   "bend test",
+   "bending",
+   "抗剪强度、压扁试验、压溃",
+   "N/mm2、HBW、/"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "铁素体": {
+  "aliases": [
+   "高倍"
+  ],
+  "cues": [
+   "铁素体",
+   "δ-铁素体",
+   "α铁素体",
+   "ferrite",
+   "α铁素体、δ铁素体、铁素体"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "非金属夹杂": {
+  "aliases": [
+   "高倍"
+  ],
+  "cues": [
+   "非金属夹杂",
+   "非金属夹杂物",
+   "夹杂物",
+   "A法",
+   "B法",
+   "D法",
+   "inclusion"
+  ],
+  "excludes": [
+   "纯洁度/纯净度 → 纯结度"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "晶粒度": {
+  "aliases": [],
+  "cues": [
+   "晶粒度",
+   "晶粒尺寸",
+   "grain size",
+   "ASTM E112",
+   "晶粒度、平均晶粒度、非金属夹杂物-A法"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "高倍组织": {
+  "aliases": [
+   "高倍"
+  ],
+  "cues": [
+   "高倍组织",
+   "高倍",
+   "100×",
+   "500×",
+   "组织评级",
+   "带状组织",
+   "microstructure rating"
+  ],
+  "excludes": [
+   "显微组织描述 → 显微组织"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "断口": {
+  "aliases": [
+   "断口组织"
+  ],
+  "cues": [
+   "钢的宏观断口、宏观断口、断口分析项目"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "金相组织": {
+  "aliases": [],
+  "cues": [
+   "正火金相组织、带状组织(评级)、带状组织(评级)"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "硫印": {
+  "aliases": [],
+  "cues": [
+   "硫印检验、硫印"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "塔形": {
+  "aliases": [],
+  "cues": [
+   "塔形试验"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "显微组织": {
+  "aliases": [],
+  "cues": [
+   "显微组织",
+   "微观组织",
+   "组织形貌",
+   "α相",
+   "β晶界",
+   "显微照片",
+   "microstructure",
+   "metallographic",
+   "metallography"
+  ],
+  "excludes": [
+   "高倍评级 → 高倍组织",
+   "晶粒度 → 晶粒度"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "断裂韧性": {
+  "aliases": [],
+  "cues": [
+   "断裂韧性",
+   "断裂韧度",
+   "K1C",
+   "fracture toughness",
+   "平面应变裂纹止裂断裂韧度(KIa)、涡流检测、疲劳裂纹扩展速率(da/dN)",
+   "mm/cycle、MPa*m1/2、N"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "布氏硬度": {
+  "aliases": [
+   "硬度试验"
+  ],
+  "cues": [
+   "布氏硬度",
+   "HBW",
+   "HB",
+   "Brinell",
+   "布氏硬度(HBW)、洛氏硬度(HRC)、渗氮层脆性",
+   "HBW、HRC、HRB"
+  ],
+  "excludes": [
+   "洛氏/维氏 → 对应类别"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "洛氏硬度": {
+  "aliases": [
+   "硬度试验"
+  ],
+  "cues": [
+   "洛氏硬度",
+   "HRC",
+   "Rockwell",
+   "布氏硬度(HBW)、洛氏硬度(HRA)、洛氏硬度(HRC)",
+   "HBW、HRC、HRB"
+  ],
+  "excludes": [
+   "布氏/维氏 → 对应类别"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "低温冲击": {
+  "aliases": [],
+  "cues": [
+   "低温冲击",
+   "0℃冲击",
+   "-20℃冲击",
+   "-40℃冲击",
+   "-46℃冲击",
+   "KV2(0℃)",
+   "低温夏比",
+   "low temperature impact",
+   "impact at -",
+   "impact at 0"
+  ],
+  "excludes": [
+   "室温（23±5℃）冲击 → 夏比冲击"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "夏比冲击": {
+  "aliases": [
+   "冲击试验"
+  ],
+  "cues": [
+   "夏比冲击",
+   "冲击试验",
+   "室温冲击",
+   "KV2",
+   "KU2",
+   "冲击吸收能量",
+   "冲击功",
+   "Charpy",
+   "impact energy",
+   "impact test",
+   "impact"
+  ],
+  "excludes": [
+   "试验温度 ≤0℃ → 低温冲击"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "组合持久": {
+  "aliases": [],
+  "cues": [
+   "组合持久",
+   "持久+蠕变",
+   "组合试验",
+   "光滑缺口组合",
+   "combined",
+   "stress rupture",
+   "持久蠕变"
+  ],
+  "excludes": [
+   "单一光滑持久 → 高温光滑持久"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "缺口持久": {
+  "aliases": [],
+  "cues": [
+   "缺口持久",
+   "缺口试样持久",
+   "缺口持久强度",
+   "notched stress rupture",
+   "缺口"
+  ],
+  "excludes": [
+   "光滑试样 → 高温光滑持久"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "高温光滑持久": {
+  "aliases": [],
+  "cues": [
+   "高温持久",
+   "光滑持久",
+   "持久强度",
+   "持久断裂时间",
+   "持久试验",
+   "持久",
+   "stress rupture"
+  ],
+  "excludes": [
+   "缺口持久 → 缺口持久",
+   "组合持久 → 组合持久"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "蠕变": {
+  "aliases": [],
+  "cues": [
+   "蠕变",
+   "creep",
+   "蠕变总伸长率(εt)、稳态蠕变速率(υ)、初始塑性伸长率(Ai)",
+   "%、h、MPa"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "室温缺口拉伸": {
+  "aliases": [],
+  "cues": [
+   "缺口拉伸",
+   "缺口抗拉强度",
+   "缺口强度比",
+   "Kt",
+   "σbH",
+   "notched tensile",
+   "缺口"
+  ],
+  "excludes": [
+   "缺口持久 → 缺口持久"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "低周疲劳": {
+  "aliases": [],
+  "cues": [
+   "低周疲劳",
+   "low cycle fatigue",
+   "疲劳寿命(Nf)、疲劳寿命、疲劳极限(σD)",
+   "次、%、mm/mm"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "高周疲劳": {
+  "aliases": [],
+  "cues": [
+   "高周疲劳",
+   "high cycle fatigue",
+   "疲劳寿命(Nf)、疲劳极限(σD)、最大应力σmax",
+   "Mpa、-、Hz"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "维氏硬度": {
+  "aliases": [
+   "硬度试验"
+  ],
+  "cues": [
+   "维氏硬度",
+   "HV",
+   "Vickers",
+   "显微硬度、渗氮层脆性、维氏硬度(HV0.5)"
+  ],
+  "excludes": [
+   "布氏/洛氏 → 对应类别"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "淬透性": {
+  "aliases": [],
+  "cues": [
+   "端淬(含硬度)、1.5、3",
+   "HRC"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "步冷实验": {
+  "aliases": [],
+  "cues": [
+   "冲击吸收功(KV2)、冲击功KV、冲击功KV",
+   "J"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "热膨胀": {
+  "aliases": [],
+  "cues": [
+   "热膨胀系数、拐点温度",
+   "℃"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "点腐蚀": {
+  "aliases": [],
+  "cues": [
+   "晶间腐蚀、点腐蚀、点腐蚀"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "SSC": {
+  "aliases": [],
+  "cues": [
+   "应力腐蚀、应力腐蚀、应力腐蚀"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "硫化氢应力开裂": {
+  "aliases": [],
+  "cues": [
+   "应力腐蚀、应力腐蚀、应力腐蚀"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "耐盐雾腐蚀": {
+  "aliases": [],
+  "cues": [
+   "盐雾试验"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "磁性能": {
+  "aliases": [],
+  "cues": [
+   "磁性能、直流磁性能、交流磁性能",
+   "A/m",
+   "磁性能",
+   "直流磁性能",
+   "交流磁性能",
+   "磁导率",
+   "矫顽力",
+   "剩磁",
+   "磁感应强度"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "残余应力": {
+  "aliases": [],
+  "cues": [
+   "X-Ray宏观残余应力分析、弹性模量(E)、弹性模量(E)",
+   "GPa、%"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "硬化层": {
+  "aliases": [],
+  "cues": [
+   "维氏硬度(HV10)、维氏硬度(HV10)、维氏硬度(HV10)"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "碳化物和Ni3Nb相": {
+  "aliases": [],
+  "cues": [
+   "碳化物和Ni3Nb相"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "脱碳层": {
+  "aliases": [],
+  "cues": [
+   "脱碳层",
+   "脱碳",
+   "decarburization",
+   "脱碳层测量-金相法、脱碳层、脱碳层测量-显微硬度法"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "艾氏冲击": {
+  "aliases": [],
+  "cues": [
+   "艾氏冲击",
+   "J"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "点蚀当量": {
+  "aliases": [],
+  "cues": [
+   "点蚀当量"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "扫描电镜": {
+  "aliases": [],
+  "cues": [
+   "扫描电镜"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "紧固件": {
+  "aliases": [],
+  "cues": [
+   "紧固件",
+   "螺栓",
+   "螺钉",
+   "螺母",
+   "垫片",
+   "保证载荷",
+   "楔负载",
+   "fastener",
+   "bolt",
+   "screw"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "剪切强度": {
+  "aliases": [],
+  "cues": [
+   "剪切强度",
+   "剪切试验",
+   "shear strength",
+   "shear test",
+   "shear"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "抗氧化": {
+  "aliases": [],
+  "cues": [
+   "抗氧化"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "落锤": {
+  "aliases": [],
+  "cues": [
+   "RTNDT、TNDT"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "缺口低周疲劳": {
+  "aliases": [],
+  "cues": [
+   "疲劳寿命、疲劳寿命"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "α层": {
+  "aliases": [],
+  "cues": [
+   "α层、α层"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "纯结度": {
+  "aliases": [],
+  "cues": [
+   "纯洁度",
+   "纯净度",
+   "纯度",
+   "purity",
+   "cleanliness"
+  ],
+  "excludes": [
+   "非金属夹杂物级别 → 非金属夹杂"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "碳化物": {
+  "aliases": [],
+  "cues": [
+   "碳化物",
+   "碳化物级别",
+   "NbC",
+   "M23C6",
+   "carbide"
+  ],
+  "excludes": [
+   "碳化物和Ni3Nb相 → 碳化物和Ni3Nb相"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "循环持久": {
+  "aliases": [],
+  "cues": [
+   "周期持久断裂循环次数N、周期持久最大应力σ、周期持久最大应力下保持时间",
+   "次、Mpa、S"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "表面污染层": {
+  "aliases": [],
+  "cues": [
+   "表面污染、氧化层、表面污染层"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "高温缺口拉伸": {
+  "aliases": [],
+  "cues": [
+   "缺口抗拉强度Rm、缺口抗拉强度Rm",
+   "Mpa"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "SCC": {
+  "aliases": [],
+  "cues": [
+   "抗氢致开裂、抗氢致开裂、抗氢致开裂"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "抗氢致开裂": {
+  "aliases": [],
+  "cues": [
+   "抗氢致开裂、抗氢致开裂、抗氢致开裂"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "晶粒度分布": {
+  "aliases": [],
+  "cues": [
+   "晶粒度分布"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "渗碳层": {
+  "aliases": [],
+  "cues": [
+   "渗碳层"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "电导率": {
+  "aliases": [],
+  "cues": [
+   "电导率"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "电镜能谱": {
+  "aliases": [],
+  "cues": [
+   "能谱"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "渗氮层": {
+  "aliases": [],
+  "cues": [
+   "渗氮层脆性、渗氮层疏松、渗氮层"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "最小破断拉力": {
+  "aliases": [],
+  "cues": [
+   "最小破断拉力"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "α相": {
+  "aliases": [],
+  "cues": [
+   "α相"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "旋转弯曲疲劳": {
+  "aliases": [],
+  "cues": [
+   "旋转弯曲",
+   "旋转弯曲疲劳",
+   "疲劳试验",
+   "循环次数",
+   "rotating bending",
+   "fatigue"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "表面腐蚀": {
+  "aliases": [],
+  "cues": [
+   "表面腐蚀",
+   "surface corrosion"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "带状组织": {
+  "aliases": [],
+  "cues": [
+   "带状组织(评级)、带状组织(评级)、带状组织"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "微观组织": {
+  "aliases": [],
+  "cues": [
+   "微观组织"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "探伤": {
+  "aliases": [],
+  "cues": [
+   "探伤",
+   "无损检测",
+   "无损探伤",
+   "UT",
+   "MT",
+   "PT",
+   "RT",
+   "超声波检验",
+   "超声检测",
+   "磁粉检验",
+   "渗透检验",
+   "射线检验",
+   "荧光检验",
+   "NDT"
+  ],
+  "excludes": [
+   "仅人员资格要求、无检测要求"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "伪渗碳": {
+  "aliases": [],
+  "cues": [
+   "伪渗碳"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "裂纹扩展速率": {
+  "aliases": [
+   "疲劳裂纹扩展速率",
+   "裂纹扩展"
+  ],
+  "cues": [
+   "涡流检测、疲劳裂纹扩展速率(da/dN)、疲劳寿命(Nf)",
+   "mm/cycle"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "化学成分": {
+  "aliases": [
+   "化学分析"
+  ],
+  "cues": [
+   "化学成分",
+   "化学成份",
+   "化学分析",
+   "元素含量",
+   "chemical composition",
+   "composition",
+   "chemistry",
+   "product analysis"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "相变点": {
+  "aliases": [
+   "相变温度"
+  ],
+  "cues": [
+   "相变点",
+   "相变温度",
+   "β转变温度",
+   "transformation temperature",
+   "相变"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "应力腐蚀": {
+  "aliases": [
+   "抗应力腐蚀性能",
+   "应力腐蚀性能",
+   "应力腐蚀试验"
+  ],
+  "cues": [
+   "均匀腐蚀、应力腐蚀、晶间腐蚀",
+   "%、MPa、d"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "气体分析": {
+  "aliases": [],
+  "cues": [
+   "气体分析",
+   "氧氮氢",
+   "O/N/H",
+   "ppm",
+   "氢含量",
+   "氮含量",
+   "gas analysis",
+   "oxygen nitrogen hydrogen",
+   "气体"
+  ],
+  "excludes": [
+   "化学成分 → 化学成分"
+  ],
+  "source": "paike+fields+overrides"
+ },
+ "热稳定": {
+  "aliases": [],
+  "cues": [
+   "抗拉强度(σb)、断后伸长率(A)、断面收缩率(ψ)",
+   "MPa、%"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "压缩试验": {
+  "aliases": [],
+  "cues": [
+   "上压缩屈服强度(ReHc)、下压缩屈服强度(ReLc)、抗压强度(Rmc)",
+   "N/mm2"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "晶间腐蚀": {
+  "aliases": [
+   "晶间腐蚀试验"
+  ],
+  "cues": [
+   "晶间腐蚀",
+   "intergranular corrosion",
+   "均匀腐蚀、应力腐蚀、晶间腐蚀",
+   "%、MPa、d"
+  ],
+  "excludes": [],
+  "source": "paike+fields+overrides"
+ },
+ "热处理制度": {
+  "aliases": [
+   "热处理",
+   "热处理工艺",
+   "性能热处理",
+   "焊后热处理",
+   "敏化处理",
+   "交货状态",
+   "heat treatment",
+   "quenched and tempered",
+   "normalized",
+   "solution treated and aged",
+   "traitement thermique"
+  ],
+  "cues": [
+   "热处理制度",
+   "热处理工艺",
+   "性能热处理",
+   "焊后热处理",
+   "敏化处理",
+   "淬火",
+   "回火",
+   "正火",
+   "退火",
+   "固溶+时效",
+   "交货状态",
+   "供应状态",
+   "traitement thermique",
+   "heat treatment",
+   "保温温度",
+   "保温时间",
+   "升温速率",
+   "降温速率",
+   "装炉温度",
+   "出炉温度",
+   "冷却介质",
+   "介质温度",
+   "工序名称",
+   "工艺名称",
+   "去应力退火",
+   "quenched and tempered",
+   "normalized",
+   "solution treated and aged",
+   "stress relieved"
+  ],
+  "excludes": [],
+  "source": "vocab_override"
+ }
+}

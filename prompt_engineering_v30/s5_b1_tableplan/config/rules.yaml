@@ -1,0 +1,218 @@
+version: v1
+updated: 2026-12-12
+table_types:
+  P1_grade_wide:
+    detect: 首列为牌号/钢号/材质；列头为性能或成分
+    axis: row_axis.role=grade
+    must:
+    - columns 覆盖本类别全部数值列
+    - 表头 ≥/≤ 写入 value_operator
+  P2_item_rows_matrix:
+    detect: 首列为试验项目/元素；列头为属性或条件
+    axis: row_axis.role=item
+    must:
+    - item_groups 逐行
+    - 属性列进 columns
+  P3_record_transposed:
+    detect: 单数据行或少量记录；列头为项目/条件
+    axis: row_axis.role=item 或 none
+    must:
+    - record_columns 取全部项目列
+    - 多温度列写 column_attrs
+  P4_side_by_side_groups:
+    detect: 两段以上分组表头并列
+    must:
+    - 左右/上下块全部覆盖
+    - 不得只取一半
+  P5_multi_block:
+    detect: 元素行/含量行成对出现 ≥2 组
+    must:
+    - 按块取 data_rows
+    - 每块独立 item_groups
+  P6_long_list:
+    detect: 行多列少的清单
+    must:
+    - 逐行输出
+  P7_key_value:
+    detect: 两列键值
+    must:
+    - item_groups 每行一条
+  P9_flat_wide:
+    detect: 单行表头宽表
+    must:
+    - 列全覆盖
+  P11_continuation:
+    detect: 表题含（续）
+    must:
+    - 与主表同规则
+  P12_meta:
+    detect: 修订/会签/封面
+    action: 过滤，不进 B1
+  P13_supplement:
+    detect: 检验项目/取样/标准号/分类清单
+    action: 交 B2
+category_requirements:
+  化学成分:
+    take: 元素列全取（含基体/余量）
+    operators: 不大于/≤ → <=
+    forbid:
+    - 把基体元素当备注丢弃
+    - 允许偏差表 / 成品分析偏差表（表题含“允许偏差”）
+  室温拉伸:
+    take: 只取室温行/列
+    operators: 不小于/≥ → >=
+    forbid:
+    - 高温列
+    - 冲击/硬度/断裂韧性列
+    - 持久/蠕变列（σ/τ）
+    need:
+    - 试验温度=室温
+    - 表头含“试样毛坯尺寸/毛坯尺寸” → condition_columns（试样毛坯尺寸）
+    - 表头含“推荐的热处理制度/淬火/回火” → condition_columns（热处理制度），保证同牌号不同热处理的行可区分
+  高温拉伸:
+    take: 只取高温行/列
+    need:
+    - 试验温度：列内逐行变化时必须进 condition_columns，由 S6 逐行读取
+    forbid:
+    - 室温行
+    - 把逐行变化的试验温度写成 column_attrs
+    - 持久/蠕变列（σ/τ）
+    - 冲击列（AK/KV）
+    - 把持久性能的试验应力/试验时间写进 condition_columns
+    exclude_values:
+      试验温度:
+      - 室温
+      - 常温
+  室温缺口拉伸:
+    take: 只取缺口/缺强比列
+    forbid:
+    - Rm/Rp0.2/A/Z 等光滑拉伸列
+  弯曲:
+    take: 弯曲角度/弯心直径/D=2a
+    need:
+    - 牌号入轴；弯曲角度列作项目名；值写标准要求
+    no_temperature_attrs: true
+  夏比冲击:
+    take: 冲击功/冲击吸收能量列
+    need:
+    - 试验温度（若有）
+    - 列头内嵌温度（KV2(0°C)、AKV(-40°C) 等）→ 该列 column_attrs(temperature)
+    - 表头含“推荐的热处理制度/淬火/回火”→ condition_columns（热处理制度）
+    - 表头含“试样毛坯尺寸”→ condition_columns（试样毛坯尺寸）
+    temperature_scope:
+      min: 0
+    required_column_keywords:
+    - 冲击
+    - KU
+    - KV
+    - AK
+    - 吸收能量
+    - 冲击功
+  低温冲击:
+    take: 低温冲击功/冲击吸收能量列
+    need:
+    - 列头内嵌温度（KV2(-40°C) 等）→ 该列 column_attrs(temperature)
+    - 表头含“推荐的热处理制度/淬火/回火”→ condition_columns（热处理制度）
+    forbid:
+    - 室温冲击列（未标注低温的）
+    temperature_scope:
+      max: 0
+    required_column_keywords:
+    - 冲击
+    - KU
+    - KV
+    - AK
+    - 吸收能量
+    - 冲击功
+  布氏硬度:
+    take: HBW 列
+    need:
+    - unit=HBW
+    forbid:
+    - HRC/HRB/HRA/洛氏硬度列
+    - IIRC（OCR 的 HRC）
+    columns_deny:
+    - HRC
+    - HRB
+    - HRA
+    - 洛氏
+    - IIRC
+  洛氏硬度:
+    take: HRC/HRB/HRA 列
+    need:
+    - unit=HRC|HRB|HRA
+    forbid:
+    - HBW/HBS/布氏硬度列
+    columns_deny:
+    - HBW
+    - HBS
+    - 布氏
+  断裂韧性:
+    take: KIC/KQ 列
+    need:
+    - unit=MPa·m^1/2
+  热稳定:
+    take: 性能列（Rm/Rp0.2/A/Z）
+    need:
+    - condition_columns 用单列“热稳定条件”（name=热稳定条件）， 不得把同一列拆成 温度/时间 两个条件
+    operators: 表头不小于 → >=
+  高温光滑持久:
+    take: 只取持久性能列（σ/τ/断裂时间/A），行按试验温度取高温行
+    need:
+    - 表头有“试验温度”列时必须映射：逐行变化 → condition_columns；固定 → column_attrs；不得留空
+    - condition_columns 至少包含试验温度列
+    condition_group_prefer: 持久
+    forbid:
+    - 蠕变行列
+    - 拉伸性能列（Rm/σb/σ0.2/δ/ψ/A/Z）
+    - 冲击列（AK/KV）
+    - 室温行
+  蠕变:
+    take: 只取蠕变行
+    need:
+    - 'condition_columns: 温度/应力/时间'
+    condition_group_prefer: 蠕变
+    forbid:
+    - 持久行列
+    - 拉伸性能列（Rm/σb/σ0.2/δ/ψ/A/Z）
+    - 冲击列（AK/KV）
+  低倍:
+    take: 低倍缺陷记录
+    need:
+    - 取样方向
+    - 行首为“钢的质量等级/钢类”时不得写入材料牌号；用 condition_columns（name=钢的质量等级）逐行带出
+  高倍组织:
+    take: 组织要求逐条
+  显微组织:
+    take: 组织要求逐条
+  晶粒度:
+    take: 牌号/厚度×晶粒度级别
+    need:
+    - 等级/级别
+    - 表头含“厚度/宽度”→ condition_columns（尺寸厚度/宽度）；不得丢行
+  非金属夹杂:
+    take: A/B/C/D 类粗/细系级别
+    need:
+    - 行首为“钢类/质量等级”时不得写入材料牌号；用 condition_columns（name=钢类）逐行带出
+    - A/B/C/D 细系/粗系列分组 → 项目名 A细系/A粗系…
+  相变点:
+    take: 相变点实测/方法
+  探伤:
+    take: 超声/磁粉等具体验收值
+    forbid:
+    - 只写‘逐根100%检验’的泛化行
+    need:
+    - 行首为 质量等级/验收等级 → condition_columns（质量等级/验收等级），不得写入材料牌号
+    inspection_keep:
+    - 检验项目
+    - 取样数量
+    - 取样部位
+    - 章条
+    - 试验方法
+  热处理制度:
+    take: 按工序拆 heat_records
+    need:
+    - 保温温度/保温时间/冷却介质
+    heat_table: true
+    forbid:
+    - 用一段文本代替工序

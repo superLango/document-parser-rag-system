@@ -1,8 +1,11 @@
 # ruff: noqa: B008
 import asyncio
 import hashlib
+import html
 import json
 import logging
+import os
+import re
 from collections.abc import AsyncIterator
 from urllib.parse import quote
 from uuid import uuid4
@@ -24,7 +27,6 @@ from .models import (
     Finding,
     IntegrationTask,
     Run,
-    RunConfigSnapshot,
     RunEvent,
     RunStage,
 )
@@ -448,22 +450,7 @@ async def get_records(run_id: str) -> dict:
     await _get_run(run_id)
     payload = await _artifact_payload(run_id, "records")
     if payload is None:
-        v2 = await _artifact_payload(run_id, "v2_result")
-        if v2 is None:
-            raise HTTPException(status_code=404, detail="records not ready")
-        from .pipeline_v2.projection import project_v2_result
-        projection = project_v2_result(v2, run_id=run_id)
-        records = []
-        for cat in projection.get("categories") or []:
-            for idx, rec in enumerate(cat.get("records") or []):
-                records.append({
-                    "record_id": f"{cat.get('feature')}-{idx}",
-                    "table_id": "", "block_id": "", "page_no": 0,
-                    "row_index": idx, "recipe_id": "v2", "recipe_version": "v2",
-                    "profile": "", "grade": rec.get("材料牌号") or rec.get("grade") or "",
-                    "conditions": {}, "properties": rec,
-                })
-        payload = {"schema_version": "records.v1", "records": records}
+        raise HTTPException(status_code=404, detail="records not ready")
     return payload
 
 
@@ -485,23 +472,90 @@ async def get_intelligence(run_id: str) -> dict:
     }
 
 
+V30_TASKS = os.getenv("V30_TASKS_DIR", "/v30_tasks")
+
+
+def _strip_html(text: str) -> str:
+    text = re.sub(r"<br\s*/?>", "\n", text)
+    text = re.sub(r"</t[dh]>", " | ", text)
+    text = re.sub(r"</tr>", "\n", text)
+    text = re.sub(r"<[^>]+>", "", text)
+    text = html.unescape(text)
+    text = re.sub(r"[ \t]+", " ", text)
+    return text.strip()
+
+
+def _block_text(block: dict) -> str:
+    content = block.get("content")
+    if isinstance(content, str):
+        return content.strip()
+    out = []
+    for part in content or []:
+        c = part.get("content") if isinstance(part, dict) else part
+        if isinstance(c, str):
+            out.append(_strip_html(c) if "<" in c else c.strip())
+    return "\n".join(x for x in out if x).strip()
+
+
+def _review_payload(task_id: str) -> dict | None:
+    import pathlib
+
+    path = pathlib.Path(V30_TASKS) / task_id / "doc.structured.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return None
+    pages, layout, texts_all = [], [], []
+    for page in data.get("pages") or []:
+        pno = int(page.get("page_idx") or 0) + 1
+        texts = []
+        for block in page.get("blocks") or []:
+            text = _block_text(block)
+            bbox = block.get("bbox") or []
+            if text and len(bbox) == 4:
+                layout.append({"block_id": "p%d-b%s" % (pno, block.get("index", len(layout))),
+                               "page_no": pno, "type": block.get("type") or "text",
+                               "bbox": [round(float(x), 4) for x in bbox],
+                               "text": text[:1200]})
+            if text:
+                texts.append(text)
+        md = "\n\n".join(texts)
+        pages.append({"page_no": pno, "markdown": md})
+        texts_all.append(md)
+    total = len(pages) or 1
+    return {"document_id": task_id, "backend": "MinerU", "pages": pages,
+            "markdown": "\n\n".join("<!-- page %d of %d -->\n\n%s" % (i + 1, total, m)
+                                     for i, m in enumerate(texts_all)),
+            "tables": [], "layout": layout, "warnings": [], "quality": 1.0}
+
+
 @router.get("/runs/{run_id}/ocr")
 async def get_ocr(run_id: str) -> dict:
     await _get_run(run_id)
     payload = await _artifact_payload(run_id, "ocr")
     if payload is None:
-        from .config import settings
-        from .pipeline_v2.client import PipelineClient
-        async with SessionLocal() as session:
-            snap = await session.get(RunConfigSnapshot, run_id)
-        task_id = str(snap.pipeline_task_id or "") if snap is not None else ""
-        if task_id:
+        raise HTTPException(status_code=404, detail="ocr not ready")
+    if not payload.get("markdown") and not payload.get("layout") and payload.get("task_id"):
+        import os
+
+        import httpx
+
+        base = (os.getenv("PIPELINE_URL") or "").rstrip("/")
+        if base:
             try:
-                payload = await PipelineClient().ocr(task_id)
+                async with httpx.AsyncClient(timeout=8) as client:
+                    resp = await client.get(f"{base}/tasks/{payload['task_id']}/ocr-review")
+                body = resp.json() if resp.status_code == 200 else {}
+                if body.get("markdown"):
+                    return body
             except Exception:
-                payload = None
-        if payload is None:
-            raise HTTPException(status_code=404, detail="ocr not ready")
+                pass
+    if not payload.get("markdown") and payload.get("task_id"):
+        local = _review_payload(payload["task_id"])
+        if local:
+            return local
     return payload
 
 

@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "s4_evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["category", "status", "evidence", "field_evidence", "cross_standard", "gaps", "checks", "common"],
+  "properties": {
+    "category": {"type": "string", "minLength": 1},
+    "status": {"enum": ["ok", "not_found"]},
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chunk_id", "kind", "role", "used_for_fields", "quote"],
+        "properties": {
+          "chunk_id": {"type": "string", "pattern": "^(SEC|TBL)_[0-9]{5}$"},
+          "kind": {"enum": ["table", "section"]},
+          "role": {"enum": ["data", "supplement"]},
+          "items": {"type": "array", "items": {"type": "string"}},
+          "used_for_fields": {"type": "array", "items": {"type": "string"}},
+          "quote": {"type": "string", "maxLength": 120}
+        }
+      }
+    },
+    "field_evidence": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["chunk_id", "quote"],
+          "properties": {
+            "chunk_id": {"type": "string", "pattern": "^(SEC|TBL)_[0-9]{5}$"},
+            "quote": {"type": "string", "maxLength": 120}
+          }
+        }
+      }
+    },
+    "cross_standard": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chunk_id", "quote", "standard"],
+        "properties": {
+          "chunk_id": {"type": "string", "pattern": "^(SEC|TBL)_[0-9]{5}$"},
+          "quote": {"type": "string", "maxLength": 120},
+          "standard": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "gaps": {"type": "array", "items": {"type": "string"}},
+    "common": {
+      "type": "object",
+      "required": ["grades", "common_evidence"],
+      "properties": {
+        "grades": {
+          "type": "object",
+          "required": ["mode", "items"],
+          "properties": {
+            "mode": {"enum": ["single", "multi"]},
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["grade"],
+                "properties": {
+                  "grade": {"type": "string"},
+                  "refs": {"type": "array", "items": {"type": "object"}}
+                }
+              }
+            }
+          }
+        },
+        "common_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["chunk_id", "quote", "used_for_fields"],
+            "properties": {
+              "id": {"type": "string"},
+              "chunk_id": {"type": "string"},
+              "quote": {"type": "string", "maxLength": 120},
+              "used_for_fields": {"type": "array", "items": {"type": "string"}},
+              "reason": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["quote_in_source", "cs_in_evidence", "refs_in_chunks", "no_fabricated_values"],
+      "properties": {
+        "quote_in_source": {"type": "boolean"},
+        "cs_in_evidence": {"type": "boolean"},
+        "refs_in_chunks": {"type": "boolean"},
+        "no_fabricated_values": {"type": "boolean"}
+      }
+    }
+  }
+}

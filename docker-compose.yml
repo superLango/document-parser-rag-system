@@ -30,6 +30,7 @@ x-app: &app
     AUTO_REPAIR_ENABLED: "false"
     CROSS_STANDARD_ENABLED: "false"
     MOCK_STAGE_DELAY_SECONDS: "0"
+    V30_ROOT: /v30
   depends_on:
     postgres:
       condition: service_healthy
@@ -119,6 +120,8 @@ services:
       - "${ORCHESTRATION_PORT:-28001}:8001"
     volumes:
       - ./app/services/orchestration/data:/app/services/orchestration/data
+      - /mnt/f/hanson/doc_parse/extract_doc/prompt_engineering_v30:/v30
+      - /mnt/f/hanson/doc_parse/extract_doc/prompt_engineering_v30/service/tasks:/v30_tasks:ro
       - ./app/services/recipe_registry/data:/app/services/recipe_registry/data:ro
     depends_on:
       postgres:

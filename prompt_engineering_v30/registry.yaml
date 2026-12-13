@@ -1,0 +1,93 @@
+# prompt 版本注册表
+# 改 prompt / schema / few-shot 都要新增版本，旧版本保留可回滚。
+
+defaults:
+  model: Qwen4-35B-A3B-NVFP4        # DFlash2 服务（DGX02:9988，本地隧道 9989）
+  base_url: http://127.0.0.1:9989/v1
+  enable_thinking: false
+  reasoning_effort: "off"
+  temperature: 0
+  top_p: 0.8
+  presence_penalty: 0
+  structured_output: true          # vLLM guided decoding 绑定 schema
+  max_context: 131072
+
+stages:
+  - id: s3_categories
+    version: v2.0
+    status: frozen                  # skeleton | draft | evaluating | frozen
+    owner: lead
+    prompt: s3_categories/prompt.md
+    schema: s3_categories/schema.json
+    examples: s3_categories/examples.jsonl
+    eval: s3_categories/eval.md
+    changelog:
+      - "v0: 目录骨架，未填内容"
+      - "v1: 规格 + prompt 正文（判定原则/执行顺序/R1-R9/边界案例），unknown 改为对象（name+evidence+reason）"
+      - "v1.1: 增加跨标准类别：cross_standard（standard/scope/evidence/quote），R10-R13，checks.cross_standard_valid"
+      - "v1.2: 补 3 条 few-shot；热处理制度识别补充交货状态/中英文句式；gold 仅取 status=ok"
+      - "v1.3: 收紧 R1/R7（禁止枚举词表、范围提及不输出）；runner 增加一次 repair；实测 CB_NB_00101 recall 1.0 / precision 1.0 / unknown 1.0"
+      - "v1.4: 类别 cues/excludes（项目词表+人工）、热处理制度入词表、多语言线索、repair 扩展到校验错误、CS 非法条目确定性丢弃；20 份 v2：recall 0.877 / precision 0.877 / invalid 1"
+      - "v1.5: excludes 改为非互斥（同族并存）、补 ex4 一表多类 few-shot、热处理 12 字段召回规则、recall 复核 pass；20 份 v3：recall 0.905 / precision 0.866 / missed 17 / invalid 1"
+      - "v1.6: 清洗硬度项目词表（布氏 4/洛氏 27/维氏 8，按名称词根）、硬度按表头单位判定 R18、[硬度判定] 段；138/25080 验证：布氏均判对，差异来自 gold 缺失"
+      - "v1.7: 全量清洗 78 类项目词表（family+名称词根，592 项；淬透性/步冷实验/落锤 无源项）；category_items.json 取代 look_for 供 cues/items"
+      - "v2.0: 冻结。模型输出即最终结果：默认 --final=1（不再按 cues 删类别、不再以 silver 算指标），--recall-pass 默认 0；只保留结构化输出/repair/格式校验"
+
+  - id: s4_evidence
+    version: v1.3
+    status: draft                   # skeleton | draft | evaluating | frozen
+    owner: lead
+    prompt: s4_evidence/prompt.md
+    schema: s4_evidence/schema.json
+    examples: s4_evidence/examples.jsonl
+    eval: s4_evidence/eval.md
+    changelog:
+      - "v0: 目录骨架；规则沿用 V2/S4_TRAINING_IO_SPEC.md v0.5，输入改为全文单遍"
+      - "v1: 规格+prompt+schema+3 条 few-shot+runner；0Cr13 室温拉伸冒烟 72.9s、5 evidence、10 字段、gaps 2、校验 0"
+      - "v1.1: quote 去 HTML/LaTeX 标记；新增 R11 供应状态/退火也算热处理制度证据；3 类冒烟（热处理/化学成分/低温冲击）通过"
+      - "v1.2: 新增续表配对规则（同表号+续/待续 必须选）；runner 加 attach_continuations 确定性兜底；B_HJ_4002_R1 化学成分/热处理/室温拉伸 均选中续表"
+      - "v1.3: 单次调用内扩展 common（grades + common_evidence），runner 落盘 common.json（s4.common.v1）；0Cr13 冒烟生成 grades=0Cr13Ni8Mo2Al + 尺寸厚度证据"
+
+  - id: s5_b1_tableplan
+    version: v1.3
+    status: draft                   # skeleton | draft | evaluating | frozen
+    owner: lead
+    prompt: s5_b1_tableplan/prompt.md
+    schema: s5_b1_tableplan/schema.json
+    examples: s5_b1_tableplan/examples.jsonl
+    eval: s5_b1_tableplan/eval.md
+    changelog:
+      - "v0: 目录骨架；B1 只吃 S4 category，不读 common.json"
+      - "v1: 按 b1_extended_tableplan_v1（v1.5 标注）写规格/prompt/schema；3 条 few-shot 来自 d001 标注；runner 用 table_render 生成坐标网格；0Cr13 化学成分冒烟 50.7s、校验 0"
+      - "v1.1: R17 检验项目表不作数据表（runner 丢弃 inspection_table）、R18 wide/matrix、R19 仅热处理类别带 heat schema、R20 宽表 row_axis=none、R21 record_columns 限本类别、R22 单元格替换；S6 最小执行器验证"
+      - "v1.2: R23 项目名归一 + item_name_map、R24-R27 矩阵/并列子表、R28 condition_columns（schema required）、R29 单次调用模型自判格式、R30 Fe/余量；6 条按格式 few-shot；5 个复杂表回归 48/36/36/27/37"
+      - "v1.3: 类别指令通用化——化学成分基体/首列不得丢（矩阵 row_axis role=item）、持久/蠕变按行择取且取全项目列（σ/τ/A）、布氏单位/热处理规则沿用；138 重启后 15 项含 Ti、持久 3 项含 σ、蠕变 3 项不混持久"
+
+  - id: s5_b2_supplement
+    version: v2.4
+    status: draft
+    owner: lead
+    prompt: s5_b2_supplement/prompt.md
+    schema: s5_b2_supplement/schema.json
+    examples: s5_b2_supplement/examples.jsonl
+    eval: s5_b2_supplement/eval.md
+    changelog:
+      - "v0: 目录骨架；B2 为内容补充层，读 common.json，输出必须带 source"
+      - "v1: 误把 B2 写成 common.json 补充（材料牌号/尺寸厚度），职责过窄，已废弃"
+      - "v2: 按正式 Route B 重写为 ClauseSupplementAgent：clause_records + supplements + gaps；支持表列语义/行匹配/见X.Y/字段格式"
+      - "v2.1: 3 条 few-shot（条款抽取/支持表补充/gap）+ validate_s5_b2 + eval v2；示例校验 0 错误"
+      - "v2.2: run_s5_b2_one.py（自动构建 clauses/method_clauses/support_tables/requests）；0Cr13 室温拉伸冒烟 10s、3 条 supplement、试验方法解析为 GB/T 228、校验 0"
+      - "v2.3: 支持 common 注入（--common）+ R13 材料牌号兜底；0Cr13 冒烟输出 材料牌号=0Cr13Ni8Mo2Al（来源 SEC_00002）、取样数量/位置、GB/T 228，校验 0"
+      - "v2.4: clause_records 12 字段 required、heat_records（12 字段 required）、R21-R24（方法就近/见X.Y/合并列拆分）；138 热处理固溶+时效字段齐全；总结见 S5B2_SUMMARY.md"
+
+  - id: s6_records
+    version: v1.1
+    status: draft
+    owner: lead
+    prompt: ""                      # S6 无 prompt（确定性执行）
+    schema: ""
+    examples: ""
+    eval: ""
+    changelog:
+      - "v1: run_s6_min.py 支持 item_groups / matrix / condition_columns / heat field_bindings / value_operator 归一 / sanity；0Cr13 29 条、138 50 条验证；总结见 S6_SUMMARY.md"
+      - "v1.1: 新增“转置表”分支（列头即项目、单数据行，如化学成分元素×数值），row_axis 缺省时按 columns[role=item] 生成记录；matrix 分支放宽为 row_axis.col 存在即可"

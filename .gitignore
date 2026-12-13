@@ -27,3 +27,10 @@ pipeline/**/*.log
 *.bak_*
 .tmp*
 *.tgz
+
+# v30 runtime data
+prompt_engineering_v30/corpus10/
+prompt_engineering_v30/corpus100/
+prompt_engineering_v30/eval/
+prompt_engineering_v30/service/tasks/
+prompt_engineering_v30/release/*.zip

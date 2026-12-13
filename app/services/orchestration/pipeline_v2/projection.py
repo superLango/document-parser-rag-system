@@ -44,6 +44,13 @@ def normalize_record(record: dict[str, Any]) -> dict[str, str]:
         if value in (None, ""):
             continue
         row[dst] = str(value).strip()
+    # pass through dedicated fields (e.g. heat-treatment 12 fields)
+    for key, value in record.items():
+        if key in row or key in _FIELD_MAP:
+            continue
+        if value in (None, ""):
+            continue
+        row[key] = str(value).strip()
     return row
 
 

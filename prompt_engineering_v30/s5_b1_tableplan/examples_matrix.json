@@ -1,0 +1,179 @@
+{
+  "id": "d026:TBL_00046",
+  "input": {
+    "category": "化学成分",
+    "document_meta": {
+      "doc_id": "d026",
+      "title": "表 4-1 304/304H 化学成分（%）",
+      "standard_no": ""
+    },
+    "item_vocab": [
+      {
+        "name": "C",
+        "aliases": [],
+        "unit": "%"
+      },
+      {
+        "name": "Mn",
+        "aliases": [],
+        "unit": "%"
+      },
+      {
+        "name": "Si",
+        "aliases": [],
+        "unit": "%"
+      },
+      {
+        "name": "P",
+        "aliases": [],
+        "unit": "%"
+      },
+      {
+        "name": "S",
+        "aliases": [],
+        "unit": "%"
+      },
+      {
+        "name": "Ni",
+        "aliases": [],
+        "unit": "%"
+      }
+    ],
+    "s4_evidence": [
+      "TBL_00046"
+    ],
+    "tables": [
+      {
+        "table_id": "TBL_00046",
+        "caption": "表 4-1 304/304H 化学成分（%）",
+        "section_path": "4 化学成分",
+        "clause_titles": [],
+        "grid_text": "TABLE TBL_00046 | 表 4-1 304/304H 化学成分（%）\n[R0|C0]元素 [R0|C1]304 [R0|C2]304 [R0|C3]304H [R0|C4]304H\n[R1|C0]元素 [R1|C1]熔炼分析 [R1|C2]成品分析 [R1|C3]熔炼分析 [R1|C4]成品分析\n[R2|C0]C [R2|C1]≤0.065 [R2|C2]≤0.065 [R2|C3]0.040~0.080 [R2|C4]0.040~0.080\n[R3|C0]Mn [R3|C1]≤2.00 [R3|C2]≤2.04 [R3|C3]≤2.00 [R3|C4]≤2.04\n[R4|C0]Si [R4|C1]≤1.00 [R4|C2]≤1.05 [R4|C3]≤1.00 [R4|C4]≤1.05\n[R5|C0]P [R5|C1]≤0.035 [R5|C2]≤0.035 [R5|C3]≤0.035 [R5|C4]≤0.035\n[R6|C0]S [R6|C1]≤0.005 [R6|C2]≤0.005 [R6|C3]≤0.005 [R6|C4]≤0.005\n[R7|C0]Ni [R7|C1]8.00~11.00 [R7|C2]7.90~11.15 [R7|C3]8.00~11.00 [R7|C4]7.90~11.15\n[R8|C0]Cr [R8|C1]18.00~20.00 [R8|C2]17.80~20.20 [R8|C3]18.00~20.00 [R8|C4]17.80~20.20\n[R9|C0]N [R9|C1]≤0.10 [R9|C2]≤0.11 [R9|C3]/ [R9|C4]/\n[R10|C0]Co [R10|C1]≤0.05 [R10|C2]≤0.05 [R10|C3]≤0.05 [R10|C4]≤0.05"
+      }
+    ]
+  },
+  "expected": {
+    "contract_version": "b1_extended_tableplan_v1",
+    "category": "化学成分",
+    "tables": [
+      {
+        "table_id": "TBL_00046",
+        "table_type": "matrix_table",
+        "content_type": "chemical",
+        "table_use": "primary_data",
+        "table_role": "data",
+        "use": "primary",
+        "orientation": "matrix",
+        "blocks": [
+          {
+            "header_rows": [
+              0,
+              1
+            ],
+            "data_rows": {
+              "from": 2,
+              "to": 10
+            },
+            "row_axis": {
+              "role": "item",
+              "col": 0,
+              "field": "项目名称"
+            },
+            "record_columns": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "columns": [
+              {
+                "col": 0,
+                "role": "item",
+                "field": "项目名称",
+                "name": "元素",
+                "unit": ""
+              },
+              {
+                "col": 1,
+                "role": "value",
+                "field": "标准要求",
+                "name": "",
+                "unit": "%"
+              },
+              {
+                "col": 2,
+                "role": "value",
+                "field": "标准要求",
+                "name": "",
+                "unit": "%"
+              },
+              {
+                "col": 3,
+                "role": "value",
+                "field": "标准要求",
+                "name": "",
+                "unit": "%"
+              },
+              {
+                "col": 4,
+                "role": "value",
+                "field": "标准要求",
+                "name": "",
+                "unit": "%"
+              }
+            ],
+            "item_groups": [],
+            "column_attrs": [
+              {
+                "col": 1,
+                "attr_kind": "grade",
+                "attr_value": "304"
+              },
+              {
+                "col": 2,
+                "attr_kind": "grade",
+                "attr_value": "304"
+              },
+              {
+                "col": 3,
+                "attr_kind": "grade",
+                "attr_value": "304H"
+              },
+              {
+                "col": 4,
+                "attr_kind": "grade",
+                "attr_value": "304H"
+              }
+            ],
+            "condition_columns": [
+              {
+                "col": 1,
+                "name": "分析类型"
+              },
+              {
+                "col": 2,
+                "name": "分析类型"
+              },
+              {
+                "col": 3,
+                "name": "分析类型"
+              },
+              {
+                "col": 4,
+                "name": "分析类型"
+              }
+            ],
+            "row_keys": [],
+            "row_filter": null,
+            "unresolved": [],
+            "footnote_rows": [],
+            "value_mode": "single",
+            "item_name_map": {}
+          }
+        ],
+        "unresolved": []
+      }
+    ],
+    "gaps": []
+  }
+}

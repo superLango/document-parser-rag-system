@@ -1,0 +1,43 @@
+# 类别变体目录（模型路由用：id + description + example）
+version: v1
+updated: 2026-12-12
+
+高温光滑持久:
+  - id: P2_two_blocks
+    description: "表头分持久/蠕变两块；持久块含 温度/σ/τ/A，取持久行，禁止蠕变列"
+    example: examples_bank/P2_item_rows/高温光滑持久_01.jsonl
+  - id: P3_rows
+    description: "每行一个持久条件（温度/应力/时间/结果），无分块"
+    example: examples_bank/P3_record/高温光滑持久_02.jsonl
+
+蠕变:
+  - id: P2_two_blocks
+    description: "持久/蠕变两块；只取蠕变块（温度/σ/τ/残余变形），禁止持久列"
+    example: examples_bank/P2_item_rows/蠕变_01.jsonl
+  - id: P3_rows
+    description: "每行一个蠕变条件，列为 σ/τ/残余变形"
+    example: examples_bank/P3_record/蠕变_02.jsonl
+
+夏比冲击:
+  - id: P1_grade_wide
+    description: "行=牌号/状态，列=冲击功（AKU/KV2），取冲击列"
+    example: examples_bank/P1_grade_wide/夏比冲击_01.jsonl
+  - id: P3_record
+    description: "单行/少量行，列为冲击功与试验温度"
+    example: examples_bank/P3_record/夏比冲击_02.jsonl
+
+布氏硬度:
+  - id: P1_grade_wide
+    description: "行=牌号/状态，列=HBW"
+    example: examples_bank/P1_grade_wide/布氏硬度_01.jsonl
+  - id: P2_item_rows
+    description: "行=项目（硬度），列=要求/单位"
+    example: examples_bank/P2_item_rows/布氏硬度_02.jsonl
+
+断裂韧性:
+  - id: P1_grade_wide
+    description: "行=牌号，列=KIC/KQ"
+    example: examples_bank/P1_grade_wide/断裂韧性_01.jsonl
+  - id: P3_record
+    description: "单行/少量行，列=KIC 值与单位"
+    example: examples_bank/P3_record/断裂韧性_02.jsonl
