@@ -254,3 +254,4 @@ category_requirements:
 | 2026-12-13 | 表题有牌号、表内无牌号列 | L2/L6 | `caption_grade`：表题提取 304/304H；无牌号列时 block.default_grade → 材料牌号 | paike_05 拉伸 材料牌号=304/304H |
 | 2026-12-13 | 新上传文档审核页无 OCR | L1/L6 | 服务 `/tasks/{tid}/ocr-review` 由 doc.structured.json 生成；网关/编排在无 MinIO payload 时回退该接口 | 新上传 run 可显示 MD+坐标；100 份回填仍走已上传 payload |
 | 2026-12-13 | 表题无牌号列的文档缺牌号 | L6/B2 | B2 R34：材料牌号仅补空，优先级 表题 > 条款 > 支持表；不覆盖、不臆造，缺失写 gap | SEL_029 室温拉伸补 F304；paike_05 保持 304/304H 不被覆盖 |
+| 2026-12-13 | HT 词表接入 | L4/L3 | 从 HT 对照表清理出 34 类/191 项/792 方法；`V30_VOCAB_PROFILE=ht` 切换词表；新增类别复用/补齐特殊要求 overlay | GBT713.7 HT 跑通：室温 173、夏比 28、布氏 74、洛氏 72、维氏 63 条 |

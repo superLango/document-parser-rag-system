@@ -16,13 +16,16 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
+_PROFILE = (os.environ.get("V30_VOCAB_PROFILE") or "paike").strip()
+_PROFILE_DIR = os.path.join(ROOT, "s3_categories", _PROFILE) if _PROFILE and _PROFILE != "paike" else ""
 _BASE_CANDIDATES = [
     os.environ.get("V30_VOCAB_PATH") or "",
+    os.path.join(_PROFILE_DIR, "paike_vocab.json") if _PROFILE_DIR else "",
     os.path.join(ROOT, "s3_categories", "paike_vocab.json"),
     os.path.join(REPO, "V2/backend/services/orchestration/data/v2_profile/paike_vocab.json"),
 ]
 BASE = next((p for p in _BASE_CANDIDATES if p and os.path.exists(p)), _BASE_CANDIDATES[0])
-ITEMS_JSON = os.path.join(ROOT, "s3_categories", "category_items.json")
+ITEMS_JSON = os.path.join(_PROFILE_DIR or os.path.join(ROOT, "s3_categories"), "category_items.json")
 
 _CACHE: dict | None = None
 

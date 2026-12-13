@@ -24,12 +24,20 @@ def norm(s):
 
 
 def load_vocab(path):
+    profile = (os.environ.get("V30_VOCAB_PROFILE") or "paike").strip()
+    base_dir = os.path.join(ROOT, "s3_categories")
+    if profile and profile != "paike":
+        base_dir = os.path.join(base_dir, profile)
+        pv = os.path.join(base_dir, "paike_vocab.json")
+        if os.path.exists(pv):
+            path = pv
     v = json.load(open(path, encoding="utf-8"))["categories"]
-    over = json.load(open(os.path.join(ROOT, "s3_categories", "vocab_overrides.json"),
-                          encoding="utf-8")).get("add", {})
-    cues = json.load(open(os.path.join(ROOT, "s3_categories", "category_cues.json"),
+    over = json.load(open(os.path.join(base_dir, "vocab_overrides.json"),
+                          encoding="utf-8")).get("add", {}) if os.path.exists(
+        os.path.join(base_dir, "vocab_overrides.json")) else {}
+    cues = json.load(open(os.path.join(base_dir, "category_cues.json"),
                           encoding="utf-8"))
-    items = json.load(open(os.path.join(ROOT, "s3_categories", "category_items.json"),
+    items = json.load(open(os.path.join(base_dir, "category_items.json"),
                            encoding="utf-8"))
     names = list(v) + [n for n in over if n not in v]
     out = []
