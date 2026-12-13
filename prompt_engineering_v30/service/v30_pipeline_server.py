@@ -36,6 +36,7 @@ TASKS = SERVICE / "tasks"
 TASKS.mkdir(parents=True, exist_ok=True)
 
 PY = sys.executable
+os.environ.setdefault("V30_VOCAB_PROFILE", "ht")
 BASE_URL = os.environ.get("V30_BASE_URL", "http://127.0.0.1:9989/v1")
 MODEL = os.environ.get("V30_MODEL", "Qwen4-35B-A3B-NVFP4")
 DGX = os.environ.get("V30_DGX", "hansonDGX02")

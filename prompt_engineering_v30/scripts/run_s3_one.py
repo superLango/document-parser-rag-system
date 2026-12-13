@@ -24,7 +24,7 @@ def norm(s):
 
 
 def load_vocab(path):
-    profile = (os.environ.get("V30_VOCAB_PROFILE") or "paike").strip()
+    profile = (os.environ.get("V30_VOCAB_PROFILE") or "ht").strip()
     base_dir = os.path.join(ROOT, "s3_categories")
     if profile and profile != "paike":
         base_dir = os.path.join(base_dir, profile)

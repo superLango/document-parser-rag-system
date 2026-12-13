@@ -16,7 +16,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.path.dirname(ROOT)
-_PROFILE = (os.environ.get("V30_VOCAB_PROFILE") or "paike").strip()
+_PROFILE = (os.environ.get("V30_VOCAB_PROFILE") or "ht").strip()
 _PROFILE_DIR = os.path.join(ROOT, "s3_categories", _PROFILE) if _PROFILE and _PROFILE != "paike" else ""
 _BASE_CANDIDATES = [
     os.environ.get("V30_VOCAB_PATH") or "",
